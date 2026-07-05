@@ -1,0 +1,13 @@
+// Cavvy 库项目: caygtk
+
+// 导出模块示例
+public class Caygtk {
+    // 公共函数会被导出到库中
+    public static int add(int a, int b) {
+        return a + b;
+    }
+    
+    public static void greet() {
+        println("Hello from caygtk library!");
+    }
+}

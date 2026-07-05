@@ -1,0 +1,20 @@
+// caygtk 库测试
+#include <../src/lib.cay>
+
+public class LibTests {
+    @Test
+    public static void testAdd() {
+        // 测试库的 add 函数
+        int result = Caygtk.add(1, 2);
+        if (result != 3) {
+            println("FAILED: testAdd expected 3, got " + result);
+        } else {
+            println("  testAdd passed");
+        }
+    }
+    
+    public static void main() {
+        testAdd();
+        println("All library tests passed!");
+    }
+}

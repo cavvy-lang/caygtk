@@ -1,0 +1,66 @@
+[package]
+name = "caygtk"
+version = "0.1.0"
+description = "A Cavvy library"
+authors = []
+license = "MIT"
+project_type = "lib"
+main = "lib.cay"
+src_dir = "src"
+target_dir = "target"
+# build_script = "build.cay"  # 构建脚本（可选）
+
+# [[test]] 库项目的测试目标
+# [[test]]
+# name = "lib_tests"
+# path = "tests/lib_tests.cay"
+# harness = true
+
+[test-config]
+threads = 0
+timeout_secs = 0
+fail_fast = true
+show_output = false
+
+[build]
+opt_level = "2"
+debug = false
+static_link = true
+cflags = []
+ldflags = []
+lib_paths = []
+libs = []
+lto = false
+opt_ir = false
+keep_ir = false
+
+[lib]
+# 库类型: static（静态库）或 dynamic（动态库）
+lib_type = "static"
+# 导出的模块列表（为空则导出所有 public）
+exports = []
+# 安装路径（相对于 target）
+install_path = "lib"
+# 仅接口模式：只做 Cavvy→IR 检查，不编译/不链接成库，供下游项目导入
+# only_include = true
+
+[lib.header]
+# 是否生成 C 头文件
+generate = true
+# 头文件名（默认为库名.h）
+# name = "mylib.h"
+# 头文件包含路径前缀
+include_prefix = ""
+
+[ffi]
+system_libs = []
+include_paths = []
+link_options = []
+
+[workspace]
+# 额外的库搜索路径
+# lib_paths = []
+
+[dependencies]
+
+[dev-dependencies]
