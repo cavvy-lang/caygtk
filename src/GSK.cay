@@ -1,0 +1,157 @@
+/**
+ * GSK.cay - GSK 渲染场景图 FFI 声明 (GTK4)
+ *
+ * GSK (GTK Scene Kit) 是 GTK4 的渲染场景图 API，
+ * 用于构建渲染节点树以实现高效的 GPU 加速渲染。
+ * 通常由 GTK 内部使用，也可用于自定义渲染。
+ *
+ * 版本: 1.0
+ * 依赖: GLib.cay, GObject.cay, GDK.cay
+ *
+ * 使用方式:
+ *   在自定义 GtkWidget 的 snapshot() 虚函数中使用。
+ */
+
+/* ============================================================================
+ * GSK 渲染器
+ * ============================================================================ */
+extern {
+    c_void* gsk_renderer_new_for_surface(c_void* surface);
+    c_void* gsk_renderer_new();
+    void gsk_renderer_realize(c_void* renderer, c_void* surface, c_void** error);
+    void gsk_renderer_unrealize(c_void* renderer);
+    c_bool gsk_renderer_is_realized(c_void* renderer);
+    void gsk_renderer_render(c_void* renderer, c_void* root_node);
+    c_void* gsk_renderer_get_surface(c_void* renderer);
+}
+
+/* ============================================================================
+ * GSK 变换
+ * ============================================================================ */
+extern {
+    c_void* gsk_transform_new();
+    c_void* gsk_transform_ref(c_void* transform);
+    void gsk_transform_unref(c_void* transform);
+    c_void* gsk_transform_matrix(c_void* transform, c_void* matrix);
+    c_void* gsk_transform_translate(c_void* transform, c_void* point);
+    c_void* gsk_transform_rotate(c_void* transform, c_float angle);
+    c_void* gsk_transform_scale(c_void* transform, c_float factor_x, c_float factor_y);
+    c_void* gsk_transform_skew(c_void* transform, c_float factor_x, c_float factor_y);
+    c_void* gsk_transform_inverse(c_void* transform);
+    c_bool gsk_transform_equal(c_void* first, c_void* second);
+    c_char* gsk_transform_to_string(c_void* transform);
+    c_bool gsk_transform_transform_bounds(c_void* transform, c_void* rect, c_void* out_rect);
+    c_bool gsk_transform_transform_point(c_void* transform, c_void* point, c_void* out_point);
+}
+
+/* ============================================================================
+ * GSK 圆角矩形
+ * ============================================================================ */
+extern {
+    c_void* gsk_rounded_rect_new(c_double x, c_double y, c_double width, c_double height);
+    void gsk_rounded_rect_init(c_void* rect, c_double bounds_x, c_double bounds_y, c_double bounds_width, c_double bounds_height);
+    void gsk_rounded_rect_init_from_rect(c_void* rect, c_void* bounds, c_double radius);
+    void gsk_rounded_rect_normalize(c_void* rect);
+    c_bool gsk_rounded_rect_contains_rect(c_void* rect, c_void* bounds);
+    void gsk_rounded_rect_set_corner(c_void* rect, c_int corner, c_void* radius);
+}
+
+/* ============================================================================
+ * GSK 渲染节点 (Render Node)
+ * ============================================================================ */
+extern {
+    /* 基础节点 */
+    void gsk_render_node_unref(c_void* node);
+    c_void* gsk_render_node_ref(c_void* node);
+    void gsk_render_node_draw(c_void* node, c_void* cr);
+    c_bool gsk_render_node_get_bounds(c_void* node, c_void* bounds);
+
+    /* 容器节点 */
+    c_void* gsk_container_node_new(c_void* children);
+    c_void* gsk_container_node_get_child(c_void* node, c_uint idx);
+    c_uint gsk_container_node_get_n_children(c_void* node);
+
+    /* 几何节点 */
+    c_void* gsk_fill_node_new(c_void* path);
+    c_void* gsk_stroke_node_new(c_void* path, c_void* stroke);
+    c_void* gsk_color_node_new(c_void* rgba, c_void* bounds);
+    c_void* gsk_linear_gradient_node_new(c_void* bounds, c_void* start, c_void* end, c_void* stops, size_t n_stops);
+    c_void* gsk_repeating_linear_gradient_node_new(c_void* bounds, c_void* start, c_void* end, c_void* stops, size_t n_stops);
+    c_void* gsk_radial_gradient_node_new(c_void* bounds, c_void* center, c_float hradius, c_float vradius, c_float start, c_float end, c_void* stops, size_t n_stops);
+    c_void* gsk_repeating_radial_gradient_node_new(c_void* bounds, c_void* center, c_float hradius, c_float vradius, c_float start, c_float end, c_void* stops, size_t n_stops);
+    c_void* gsk_conic_gradient_node_new(c_void* bounds, c_void* center, c_float rotation, c_void* stops, size_t n_stops);
+
+    /* 变换节点 */
+    c_void* gsk_transform_node_new(c_void* child, c_void* transform);
+
+    /* 纹理节点 */
+    c_void* gsk_texture_node_new(c_void* texture, c_void* bounds);
+    c_void* gsk_texture_scale_node_new(c_void* texture, c_void* bounds, c_int filter);
+
+    /* 裁剪节点 */
+    c_void* gsk_clip_node_new(c_void* child, c_void* clip);
+    c_void* gsk_rounded_clip_node_new(c_void* child, c_void* clip);
+
+    /* 阴影节点 */
+    c_void* gsk_shadow_node_new(c_void* child, c_void* shadows, size_t n_shadows);
+    c_void* gsk_inset_shadow_node_new(c_void* outline, c_void* color, c_float dx, c_float dy, c_float spread, c_float blur_radius);
+
+    /* 混合节点 */
+    c_void* gsk_blend_node_new(c_void* bottom, c_void* top, c_int blend_mode);
+    c_void* gsk_cross_fade_node_new(c_void* start, c_void* end, c_double progress);
+
+    /* 不透明度节点 */
+    c_void* gsk_opacity_node_new(c_void* child, c_float opacity);
+
+    /* 重复节点 */
+    c_void* gsk_repeat_node_new(c_void* child, c_void* bounds);
+
+    /* 边框节点 */
+    c_void* gsk_border_node_new(c_void* outlines, c_void* border_width, c_void* border_colors);
+
+    /* Cairo 节点 (备用渲染) */
+    c_void* gsk_cairo_node_new(c_void* bounds);
+    c_void* gsk_cairo_node_get_cairo_context(c_void* node);
+
+    /* 光泽节点 */
+    c_void* gsk_gl_shader_node_new(c_void* shader, c_void* bounds, c_void* args);
+}
+
+/* ============================================================================
+ * GSK 渲染节点类型常量
+ * ============================================================================ */
+
+/* GSK 混合模式 */
+public class GskBlendMode {
+    public static c_int GSK_BLEND_MODE_DEFAULT    = 0;
+    public static c_int GSK_BLEND_MODE_MULTIPLY   = 1;
+    public static c_int GSK_BLEND_MODE_SCREEN     = 2;
+    public static c_int GSK_BLEND_MODE_OVERLAY    = 3;
+    public static c_int GSK_BLEND_MODE_DARKEN     = 4;
+    public static c_int GSK_BLEND_MODE_LIGHTEN    = 5;
+    public static c_int GSK_BLEND_MODE_COLOR_DODGE = 6;
+    public static c_int GSK_BLEND_MODE_COLOR_BURN  = 7;
+    public static c_int GSK_BLEND_MODE_HARD_LIGHT  = 8;
+    public static c_int GSK_BLEND_MODE_SOFT_LIGHT  = 9;
+    public static c_int GSK_BLEND_MODE_DIFFERENCE  = 10;
+    public static c_int GSK_BLEND_MODE_EXCLUSION   = 11;
+    public static c_int GSK_BLEND_MODE_COLOR       = 12;
+    public static c_int GSK_BLEND_MODE_HUE         = 13;
+    public static c_int GSK_BLEND_MODE_SATURATION  = 14;
+    public static c_int GSK_BLEND_MODE_LUMINOSITY  = 15;
+}
+
+/* GSK 纹理缩放滤镜 */
+public class GskScalingFilter {
+    public static c_int GSK_SCALING_FILTER_LINEAR = 0;
+    public static c_int GSK_SCALING_FILTER_NEAREST = 1;
+    public static c_int GSK_SCALING_FILTER_TRILINEAR = 2;
+}
+
+/* GSK 圆角位置 */
+public class GskCorner {
+    public static c_int GSK_CORNER_TOP_LEFT     = 0;
+    public static c_int GSK_CORNER_TOP_RIGHT    = 1;
+    public static c_int GSK_CORNER_BOTTOM_RIGHT = 2;
+    public static c_int GSK_CORNER_BOTTOM_LEFT  = 3;
+}

@@ -25,11 +25,11 @@ show_output = false
 [build]
 opt_level = "2"
 debug = false
-static_link = true
+static_link = false
 cflags = []
 ldflags = []
-lib_paths = []
-libs = []
+lib_paths = ["C:/msys64/mingw64/lib", "src"]
+libs = ["gtkshim", "gtk-4", "pangowin32-1.0", "pangocairo-1.0", "pango-1.0", "harfbuzz", "gdk_pixbuf-2.0", "cairo-gobject", "cairo", "vulkan-1", "graphene-1.0", "gio-2.0", "gobject-2.0", "glib-2.0", "intl"]
 lto = false
 opt_ir = false
 keep_ir = false

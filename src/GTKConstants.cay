@@ -1,0 +1,424 @@
+/**
+ * GTKConstants.cay - GTK4 常量定义
+ *
+ * 定义 GTK4 中常用的枚举常量值。
+ */
+
+/* ============================================================================
+ * GtkAlign - 对齐方式
+ * ============================================================================ */
+public class GtkAlign {
+    public static c_int GTK_ALIGN_FILL   = 0;
+    public static c_int GTK_ALIGN_START  = 1;
+    public static c_int GTK_ALIGN_END    = 2;
+    public static c_int GTK_ALIGN_CENTER = 3;
+    public static c_int GTK_ALIGN_BASELINE = 4;
+}
+
+/* ============================================================================
+ * GtkOrientation - 方向
+ * ============================================================================ */
+public class GtkOrientation {
+    public static c_int GTK_ORIENTATION_HORIZONTAL = 0;
+    public static c_int GTK_ORIENTATION_VERTICAL   = 1;
+}
+
+/* ============================================================================
+ * GtkSelectionMode - 选择模式
+ * ============================================================================ */
+public class GtkSelectionMode {
+    public static c_int GTK_SELECTION_NONE     = 0;
+    public static c_int GTK_SELECTION_SINGLE   = 1;
+    public static c_int GTK_SELECTION_BROWSE   = 2;
+    public static c_int GTK_SELECTION_MULTIPLE = 3;
+}
+
+/* ============================================================================
+ * GtkWrapMode - 换行模式
+ * ============================================================================ */
+public class GtkWrapMode {
+    public static c_int GTK_WRAP_NONE      = 0;
+    public static c_int GTK_WRAP_CHAR      = 1;
+    public static c_int GTK_WRAP_WORD      = 2;
+    public static c_int GTK_WRAP_WORD_CHAR = 3;
+}
+
+/* ============================================================================
+ * GtkPolicyType - 滚动策略
+ * ============================================================================ */
+public class GtkPolicyType {
+    public static c_int GTK_POLICY_ALWAYS    = 0;
+    public static c_int GTK_POLICY_AUTOMATIC = 1;
+    public static c_int GTK_POLICY_NEVER     = 2;
+    public static c_int GTK_POLICY_EXTERNAL  = 3;
+}
+
+/* ============================================================================
+ * GtkMessageType - 消息类型
+ * ============================================================================ */
+public class GtkMessageType {
+    public static c_int GTK_MESSAGE_INFO     = 0;
+    public static c_int GTK_MESSAGE_WARNING  = 1;
+    public static c_int GTK_MESSAGE_QUESTION = 2;
+    public static c_int GTK_MESSAGE_ERROR    = 3;
+    public static c_int GTK_MESSAGE_OTHER    = 4;
+}
+
+/* ============================================================================
+ * GtkButtonsType - 按钮预设
+ * ============================================================================ */
+public class GtkButtonsType {
+    public static c_int GTK_BUTTONS_NONE      = 0;
+    public static c_int GTK_BUTTONS_OK        = 1;
+    public static c_int GTK_BUTTONS_CLOSE     = 2;
+    public static c_int GTK_BUTTONS_CANCEL    = 3;
+    public static c_int GTK_BUTTONS_YES_NO    = 4;
+    public static c_int GTK_BUTTONS_OK_CANCEL = 5;
+}
+
+/* ============================================================================
+ * GtkResponseType - 对话框响应
+ * ============================================================================ */
+public class GtkResponseType {
+    public static c_int GTK_RESPONSE_NONE         = -1;
+    public static c_int GTK_RESPONSE_REJECT       = -2;
+    public static c_int GTK_RESPONSE_ACCEPT       = -3;
+    public static c_int GTK_RESPONSE_DELETE_EVENT = -4;
+    public static c_int GTK_RESPONSE_OK           = -5;
+    public static c_int GTK_RESPONSE_CANCEL       = -6;
+    public static c_int GTK_RESPONSE_CLOSE        = -7;
+    public static c_int GTK_RESPONSE_YES          = -8;
+    public static c_int GTK_RESPONSE_NO           = -9;
+    public static c_int GTK_RESPONSE_APPLY        = -10;
+    public static c_int GTK_RESPONSE_HELP         = -11;
+}
+
+/* ============================================================================
+ * GtkInputPurpose - 输入目的
+ * ============================================================================ */
+public class GtkInputPurpose {
+    public static c_int GTK_INPUT_PURPOSE_FREE_FORM = 0;
+    public static c_int GTK_INPUT_PURPOSE_ALPHA     = 1;
+    public static c_int GTK_INPUT_PURPOSE_DIGITS    = 2;
+    public static c_int GTK_INPUT_PURPOSE_NUMBER    = 3;
+    public static c_int GTK_INPUT_PURPOSE_PHONE     = 4;
+    public static c_int GTK_INPUT_PURPOSE_URL       = 5;
+    public static c_int GTK_INPUT_PURPOSE_EMAIL     = 6;
+    public static c_int GTK_INPUT_PURPOSE_NAME      = 7;
+    public static c_int GTK_INPUT_PURPOSE_PASSWORD  = 8;
+    public static c_int GTK_INPUT_PURPOSE_PIN       = 9;
+    public static c_int GTK_INPUT_PURPOSE_TERMINAL  = 10;
+}
+
+/* ============================================================================
+ * GtkBaselinePosition - 基线位置
+ * ============================================================================ */
+public class GtkBaselinePosition {
+    public static c_int GTK_BASELINE_POSITION_TOP    = 0;
+    public static c_int GTK_BASELINE_POSITION_CENTER = 1;
+    public static c_int GTK_BASELINE_POSITION_BOTTOM = 2;
+}
+
+/* ============================================================================
+ * GtkPackType - 打包方向
+ * ============================================================================ */
+public class GtkPackType {
+    public static c_int GTK_PACK_START = 0;
+    public static c_int GTK_PACK_END   = 1;
+}
+
+/* ============================================================================
+ * GtkCornerType - 角落位置
+ * ============================================================================ */
+public class GtkCornerType {
+    public static c_int GTK_CORNER_TOP_LEFT     = 0;
+    public static c_int GTK_CORNER_TOP_RIGHT    = 1;
+    public static c_int GTK_CORNER_BOTTOM_LEFT  = 2;
+    public static c_int GTK_CORNER_BOTTOM_RIGHT = 3;
+}
+
+/* ============================================================================
+ * GtkDialogFlags - 对话框标志
+ * ============================================================================ */
+public class GtkDialogFlags {
+    public static c_int GTK_DIALOG_MODAL               = 1;
+    public static c_int GTK_DIALOG_DESTROY_WITH_PARENT = 2;
+    public static c_int GTK_DIALOG_USE_HEADER_BAR      = 4;
+}
+
+/* ============================================================================
+ * GtkFileChooserAction - 文件选择器操作
+ * ============================================================================ */
+public class GtkFileChooserAction {
+    public static c_int GTK_FILE_CHOOSER_ACTION_OPEN          = 0;
+    public static c_int GTK_FILE_CHOOSER_ACTION_SAVE          = 1;
+    public static c_int GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER = 2;
+}
+
+/* ============================================================================
+ * GtkLevelBarMode - 级别条模式
+ * ============================================================================ */
+public class GtkLevelBarMode {
+    public static c_int GTK_LEVEL_BAR_MODE_CONTINUOUS = 0;
+    public static c_int GTK_LEVEL_BAR_MODE_DISCRETE   = 1;
+}
+
+/* ============================================================================
+ * GtkSensitivityType - 敏感度类型 (用于 GtkSpinButton)
+ * ============================================================================ */
+public class GtkSensitivityType {
+    public static c_int GTK_SENSITIVITY_AUTO     = 0;
+    public static c_int GTK_SENSITIVITY_ON       = 1;
+    public static c_int GTK_SENSITIVITY_OFF      = 2;
+}
+
+/* ============================================================================
+ * GtkSpinButtonUpdatePolicy
+ * ============================================================================ */
+public class GtkSpinButtonUpdatePolicy {
+    public static c_int GTK_UPDATE_ALWAYS = 0;
+    public static c_int GTK_UPDATE_IF_VALID = 1;
+}
+
+/* ============================================================================
+ * GtkSpinType - 旋转类型
+ * ============================================================================ */
+public class GtkSpinType {
+    public static c_int GTK_SPIN_STEP_FORWARD   = 0;
+    public static c_int GTK_SPIN_STEP_BACKWARD  = 1;
+    public static c_int GTK_SPIN_PAGE_FORWARD   = 2;
+    public static c_int GTK_SPIN_PAGE_BACKWARD  = 3;
+    public static c_int GTK_SPIN_HOME           = 4;
+    public static c_int GTK_SPIN_END            = 5;
+    public static c_int GTK_SPIN_USER_DEFINED   = 6;
+}
+
+/* ============================================================================
+ * GtkArrowType - 箭头方向
+ * ============================================================================ */
+public class GtkArrowType {
+    public static c_int GTK_ARROW_UP    = 0;
+    public static c_int GTK_ARROW_DOWN  = 1;
+    public static c_int GTK_ARROW_LEFT  = 2;
+    public static c_int GTK_ARROW_RIGHT = 3;
+    public static c_int GTK_ARROW_NONE  = 4;
+}
+
+/* ============================================================================
+ * GtkPositionType - 位置类型
+ * ============================================================================ */
+public class GtkPositionType {
+    public static c_int GTK_POS_LEFT   = 0;
+    public static c_int GTK_POS_RIGHT  = 1;
+    public static c_int GTK_POS_TOP    = 2;
+    public static c_int GTK_POS_BOTTOM = 3;
+}
+
+/* ============================================================================
+ * GtkJustification - 对齐方式 (用于文本)
+ * ============================================================================ */
+public class GtkJustification {
+    public static c_int GTK_JUSTIFY_LEFT   = 0;
+    public static c_int GTK_JUSTIFY_CENTER = 1;
+    public static c_int GTK_JUSTIFY_RIGHT  = 2;
+    public static c_int GTK_JUSTIFY_FILL   = 3;
+}
+
+/* ============================================================================
+ * GtkStackTransitionType - 堆叠切换动画
+ * ============================================================================ */
+public class GtkStackTransitionType {
+    public static c_int GTK_STACK_TRANSITION_TYPE_NONE            = 0;
+    public static c_int GTK_STACK_TRANSITION_TYPE_CROSSFADE      = 1;
+    public static c_int GTK_STACK_TRANSITION_TYPE_SLIDE_RIGHT    = 2;
+    public static c_int GTK_STACK_TRANSITION_TYPE_SLIDE_LEFT     = 3;
+    public static c_int GTK_STACK_TRANSITION_TYPE_SLIDE_UP       = 4;
+    public static c_int GTK_STACK_TRANSITION_TYPE_SLIDE_DOWN     = 5;
+    public static c_int GTK_STACK_TRANSITION_TYPE_SLIDE_LEFT_RIGHT = 6;
+    public static c_int GTK_STACK_TRANSITION_TYPE_SLIDE_UP_DOWN  = 7;
+    public static c_int GTK_STACK_TRANSITION_TYPE_OVER_UP        = 8;
+    public static c_int GTK_STACK_TRANSITION_TYPE_OVER_DOWN      = 9;
+    public static c_int GTK_STACK_TRANSITION_TYPE_OVER_LEFT      = 10;
+    public static c_int GTK_STACK_TRANSITION_TYPE_OVER_RIGHT     = 11;
+    public static c_int GTK_STACK_TRANSITION_TYPE_UNDER_UP       = 12;
+    public static c_int GTK_STACK_TRANSITION_TYPE_UNDER_DOWN     = 13;
+    public static c_int GTK_STACK_TRANSITION_TYPE_UNDER_LEFT     = 14;
+    public static c_int GTK_STACK_TRANSITION_TYPE_UNDER_RIGHT    = 15;
+    public static c_int GTK_STACK_TRANSITION_TYPE_OVER_UP_DOWN   = 16;
+    public static c_int GTK_STACK_TRANSITION_TYPE_OVER_DOWN_UP   = 17;
+    public static c_int GTK_STACK_TRANSITION_TYPE_ROTATE_LEFT    = 18;
+    public static c_int GTK_STACK_TRANSITION_TYPE_ROTATE_RIGHT   = 19;
+}
+
+/* ============================================================================
+ * GtkRevealerTransitionType - 揭示器动画
+ * ============================================================================ */
+public class GtkRevealerTransitionType {
+    public static c_int GTK_REVEALER_TRANSITION_TYPE_NONE     = 0;
+    public static c_int GTK_REVEALER_TRANSITION_TYPE_CROSSFADE = 1;
+    public static c_int GTK_REVEALER_TRANSITION_TYPE_SLIDE_RIGHT = 2;
+    public static c_int GTK_REVEALER_TRANSITION_TYPE_SLIDE_LEFT = 3;
+    public static c_int GTK_REVEALER_TRANSITION_TYPE_SLIDE_UP = 4;
+    public static c_int GTK_REVEALER_TRANSITION_TYPE_SLIDE_DOWN = 5;
+}
+
+/* ============================================================================
+ * GtkPopoverPosition - 弹出位置
+ * ============================================================================ */
+public class GtkPopoverPosition {
+    public static c_int GTK_POS_POPOVER_TOP    = 0;
+    public static c_int GTK_POS_POPOVER_BOTTOM = 1;
+    public static c_int GTK_POS_POPOVER_LEFT   = 2;
+    public static c_int GTK_POS_POPOVER_RIGHT  = 3;
+}
+
+/* ============================================================================
+ * GtkLicense - 许可证类型
+ * ============================================================================ */
+public class GtkLicense {
+    public static c_int GTK_LICENSE_UNKNOWN          = 0;
+    public static c_int GTK_LICENSE_CUSTOM           = 1;
+    public static c_int GTK_LICENSE_GPL_2_0          = 2;
+    public static c_int GTK_LICENSE_GPL_3_0          = 3;
+    public static c_int GTK_LICENSE_LGPL_2_1         = 4;
+    public static c_int GTK_LICENSE_LGPL_3_0         = 5;
+    public static c_int GTK_LICENSE_BSD              = 6;
+    public static c_int GTK_LICENSE_MIT_X11          = 7;
+    public static c_int GTK_LICENSE_ARTISTIC         = 8;
+    public static c_int GTK_LICENSE_GPL_2_0_ONLY     = 9;
+    public static c_int GTK_LICENSE_GPL_3_0_ONLY     = 10;
+    public static c_int GTK_LICENSE_LGPL_2_1_ONLY    = 11;
+    public static c_int GTK_LICENSE_LGPL_3_0_ONLY    = 12;
+    public static c_int GTK_LICENSE_AGPL_3           = 13;
+    public static c_int GTK_LICENSE_AGPL_3_ONLY      = 14;
+    public static c_int GTK_LICENSE_BSD_3            = 15;
+    public static c_int GTK_LICENSE_APACHE_2_0       = 16;
+    public static c_int GTK_LICENSE_MPL_2_0          = 17;
+}
+
+/* ============================================================================
+ * GtkInputHints - 输入提示
+ * ============================================================================ */
+public class GtkInputHints {
+    public static c_int GTK_INPUT_HINT_NONE                = 0;
+    public static c_int GTK_INPUT_HINT_SPELLCHECK          = 1;
+    public static c_int GTK_INPUT_HINT_NO_SPELLCHECK       = 2;
+    public static c_int GTK_INPUT_HINT_WORD_COMPLETION     = 4;
+    public static c_int GTK_INPUT_HINT_LOWERCASE           = 8;
+    public static c_int GTK_INPUT_HINT_UPPERCASE_CHARS     = 16;
+    public static c_int GTK_INPUT_HINT_UPPERCASE_WORDS     = 32;
+    public static c_int GTK_INPUT_HINT_UPPERCASE_SENTENCES = 64;
+    public static c_int GTK_INPUT_HINT_INHIBIT_OSK         = 128;
+    public static c_int GTK_INPUT_HINT_VERTICAL_WRITING    = 256;
+    public static c_int GTK_INPUT_HINT_EMOJI               = 512;
+    public static c_int GTK_INPUT_HINT_NO_EMOJI            = 1024;
+    public static c_int GTK_INPUT_HINT_PRIVATE             = 2048;
+}
+
+/* ============================================================================
+ * GtkDirectionType - 方向类型 (焦点移动方向)
+ * ============================================================================ */
+public class GtkDirectionType {
+    public static c_int GTK_DIR_TAB_FORWARD  = 0;
+    public static c_int GTK_DIR_TAB_BACKWARD = 1;
+    public static c_int GTK_DIR_UP           = 2;
+    public static c_int GTK_DIR_DOWN         = 3;
+    public static c_int GTK_DIR_LEFT         = 4;
+    public static c_int GTK_DIR_RIGHT        = 5;
+}
+
+/* ============================================================================
+ * GtkScrollType - 滚动类型
+ * ============================================================================ */
+public class GtkScrollType {
+    public static c_int GTK_SCROLL_NONE          = 0;
+    public static c_int GTK_SCROLL_JUMP          = 1;
+    public static c_int GTK_SCROLL_STEP_BACKWARD = 2;
+    public static c_int GTK_SCROLL_STEP_FORWARD  = 3;
+    public static c_int GTK_SCROLL_PAGE_BACKWARD = 4;
+    public static c_int GTK_SCROLL_PAGE_FORWARD  = 5;
+    public static c_int GTK_SCROLL_STEP_UP       = 6;
+    public static c_int GTK_SCROLL_STEP_DOWN     = 7;
+    public static c_int GTK_SCROLL_PAGE_UP       = 8;
+    public static c_int GTK_SCROLL_PAGE_DOWN     = 9;
+    public static c_int GTK_SCROLL_STEP_LEFT     = 10;
+    public static c_int GTK_SCROLL_STEP_RIGHT    = 11;
+    public static c_int GTK_SCROLL_PAGE_LEFT     = 12;
+    public static c_int GTK_SCROLL_PAGE_RIGHT    = 13;
+    public static c_int GTK_SCROLL_START         = 14;
+    public static c_int GTK_SCROLL_END           = 15;
+}
+
+/* ============================================================================
+ * GtkTextSearchFlags - 文本搜索标志
+ * ============================================================================ */
+public class GtkTextSearchFlags {
+    public static c_int GTK_TEXT_SEARCH_VISIBLE_ONLY     = 1;
+    public static c_int GTK_TEXT_SEARCH_TEXT_ONLY        = 2;
+    public static c_int GTK_TEXT_SEARCH_CASE_INSENSITIVE = 4;
+}
+
+/* ============================================================================
+ * GtkApplicationFlags - 应用标志
+ * ============================================================================ */
+public class GtkApplicationFlags {
+    public static c_int G_APPLICATION_DEFAULT_FLAGS        = 0;
+    public static c_int G_APPLICATION_IS_SERVICE           = 1;
+    public static c_int G_APPLICATION_IS_LAUNCHER          = 2;
+    public static c_int G_APPLICATION_HANDLES_OPEN         = 4;
+    public static c_int G_APPLICATION_HANDLES_COMMAND_LINE = 8;
+    public static c_int G_APPLICATION_SEND_ENVIRONMENT     = 16;
+    public static c_int G_APPLICATION_NON_UNIQUE            = 32;
+}
+
+/* ============================================================================
+ * GtkIconSize - 图标尺寸
+ * ============================================================================ */
+public class GtkIconSize {
+    public static c_int GTK_ICON_SIZE_INHERIT     = 0;
+    public static c_int GTK_ICON_SIZE_NORMAL      = 1;
+    public static c_int GTK_ICON_SIZE_LARGE       = 2;
+}
+
+/* ============================================================================
+ * GtkAccessibleRole - 无障碍角色
+ * ============================================================================ */
+public class GtkAccessibleRole {
+    public static c_int GTK_ACCESSIBLE_ROLE_ALERT             = 0;
+    public static c_int GTK_ACCESSIBLE_ROLE_BUTTON            = 1;
+    public static c_int GTK_ACCESSIBLE_ROLE_CHECKBOX          = 2;
+    public static c_int GTK_ACCESSIBLE_ROLE_COMBO_BOX         = 3;
+    public static c_int GTK_ACCESSIBLE_ROLE_DIALOG            = 4;
+    public static c_int GTK_ACCESSIBLE_ROLE_GRID              = 5;
+    public static c_int GTK_ACCESSIBLE_ROLE_IMAGE             = 6;
+    public static c_int GTK_ACCESSIBLE_ROLE_LABEL             = 7;
+    public static c_int GTK_ACCESSIBLE_ROLE_LINK              = 8;
+    public static c_int GTK_ACCESSIBLE_ROLE_LIST              = 9;
+    public static c_int GTK_ACCESSIBLE_ROLE_LIST_BOX          = 10;
+    public static c_int GTK_ACCESSIBLE_ROLE_MENU              = 11;
+    public static c_int GTK_ACCESSIBLE_ROLE_MENU_BAR          = 12;
+    public static c_int GTK_ACCESSIBLE_ROLE_MENU_ITEM         = 13;
+    public static c_int GTK_ACCESSIBLE_ROLE_NONE              = 14;
+    public static c_int GTK_ACCESSIBLE_ROLE_NOTIFICATION      = 15;
+    public static c_int GTK_ACCESSIBLE_ROLE_PAGE_TAB          = 16;
+    public static c_int GTK_ACCESSIBLE_ROLE_PAGE_TAB_LIST     = 17;
+    public static c_int GTK_ACCESSIBLE_ROLE_PROGRESS_BAR      = 18;
+    public static c_int GTK_ACCESSIBLE_ROLE_RADIO_BUTTON      = 19;
+    public static c_int GTK_ACCESSIBLE_ROLE_SCROLLBAR         = 20;
+    public static c_int GTK_ACCESSIBLE_ROLE_SEARCH            = 21;
+    public static c_int GTK_ACCESSIBLE_ROLE_SEPARATOR         = 22;
+    public static c_int GTK_ACCESSIBLE_ROLE_SLIDER            = 23;
+    public static c_int GTK_ACCESSIBLE_ROLE_SPIN_BUTTON       = 24;
+    public static c_int GTK_ACCESSIBLE_ROLE_STATUSBAR         = 25;
+    public static c_int GTK_ACCESSIBLE_ROLE_SWITCH            = 26;
+    public static c_int GTK_ACCESSIBLE_ROLE_TAB               = 27;
+    public static c_int GTK_ACCESSIBLE_ROLE_TABLE             = 28;
+    public static c_int GTK_ACCESSIBLE_ROLE_TAB_PANEL         = 29;
+    public static c_int GTK_ACCESSIBLE_ROLE_TEXT_BOX          = 30;
+    public static c_int GTK_ACCESSIBLE_ROLE_TIMER             = 31;
+    public static c_int GTK_ACCESSIBLE_ROLE_TOOLBAR           = 32;
+    public static c_int GTK_ACCESSIBLE_ROLE_TOOLTIP           = 33;
+    public static c_int GTK_ACCESSIBLE_ROLE_TREE              = 34;
+    public static c_int GTK_ACCESSIBLE_ROLE_TREE_GRID         = 35;
+    public static c_int GTK_ACCESSIBLE_ROLE_WIDGET            = 36;
+}

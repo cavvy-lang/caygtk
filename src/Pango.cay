@@ -1,0 +1,279 @@
+/**
+ * Pango.cay - Pango 文本布局库 FFI 声明
+ *
+ * Pango 是一个用于文本布局和渲染的库，
+ * 支持多种语言、双向文本、字体处理等。
+ * 通常与 Cairo 结合使用进行文字渲染。
+ *
+ * 版本: 1.0
+ * 依赖: GLib.cay, Cairo.cay
+ *
+ * 使用方式:
+ *   结合 GTK 的 GtkDrawingArea 或 Cairo 表面使用 Pango 渲染文本。
+ */
+
+/* ============================================================================
+ * Pango 布局 (Layout)
+ * ============================================================================ */
+extern {
+    c_void* pango_layout_new(c_void* context);
+    void pango_layout_set_text(c_void* layout, c_char* text, int length);
+    c_char* pango_layout_get_text(c_void* layout);
+    void pango_layout_set_markup(c_void* layout, c_char* markup, int length);
+    void pango_layout_set_font_description(c_void* layout, c_void* desc);
+    c_void* pango_layout_get_font_description(c_void* layout);
+
+    /* 尺寸和范围 */
+    void pango_layout_get_pixel_size(c_void* layout, c_int* width, c_int* height);
+    void pango_layout_get_size(c_void* layout, c_int* width, c_int* height);
+    void pango_layout_get_extents(c_void* layout, c_void* ink_rect, c_void* logical_rect);
+    void pango_layout_get_pixel_extents(c_void* layout, c_void* ink_rect, c_void* logical_rect);
+    c_int pango_layout_get_width(c_void* layout);
+    void pango_layout_set_width(c_void* layout, c_int width);
+    c_int pango_layout_get_height(c_void* layout);
+    void pango_layout_set_height(c_void* layout, c_int height);
+
+    /* 对齐和换行 */
+    void pango_layout_set_alignment(c_void* layout, c_int alignment);
+    c_int pango_layout_get_alignment(c_void* layout);
+    void pango_layout_set_wrap(c_void* layout, c_int wrap);
+    c_int pango_layout_get_wrap(c_void* layout);
+    void pango_layout_set_ellipsize(c_void* layout, c_int ellipsize);
+    c_int pango_layout_get_ellipsize(c_void* layout);
+    c_int pango_layout_is_wrapped(c_void* layout);
+    c_int pango_layout_is_ellipsized(c_void* layout);
+
+    /* 间距和缩进 */
+    void pango_layout_set_indent(c_void* layout, c_int indent);
+    c_int pango_layout_get_indent(c_void* layout);
+    void pango_layout_set_spacing(c_void* layout, c_int spacing);
+    c_int pango_layout_get_spacing(c_void* layout);
+    void pango_layout_set_line_spacing(c_void* layout, c_double factor);
+    void pango_layout_set_justify(c_void* layout, c_bool justify);
+    c_bool pango_layout_get_justify(c_void* layout);
+    void pango_layout_set_single_paragraph_mode(c_void* layout, c_bool setting);
+    c_bool pango_layout_get_single_paragraph_mode(c_void* layout);
+
+    /* 行信息 */
+    c_int pango_layout_get_line_count(c_void* layout);
+    c_void* pango_layout_get_line(c_void* layout, c_int line);
+    c_void* pango_layout_get_line_readonly(c_void* layout, c_int line);
+    c_void* pango_layout_get_lines(c_void* layout);
+    c_void* pango_layout_get_lines_readonly(c_void* layout);
+    void pango_layout_set_auto_dir(c_void* layout, c_bool auto_dir);
+    c_bool pango_layout_get_auto_dir(c_void* layout);
+}
+
+/* ============================================================================
+ * Pango 字体描述
+ * ============================================================================ */
+extern {
+    c_void* pango_font_description_new();
+    void pango_font_description_set_family(c_void* desc, c_char* family);
+    c_char* pango_font_description_get_family(c_void* desc);
+    void pango_font_description_set_size(c_void* desc, c_int size);
+    c_int pango_font_description_get_size(c_void* desc);
+    void pango_font_description_set_weight(c_void* desc, c_int weight);
+    c_int pango_font_description_get_weight(c_void* desc);
+    void pango_font_description_set_style(c_void* desc, c_int style);
+    c_int pango_font_description_get_style(c_void* desc);
+    void pango_font_description_set_stretch(c_void* desc, c_int stretch);
+    c_int pango_font_description_get_stretch(c_void* desc);
+    void pango_font_description_set_variant(c_void* desc, c_int variant);
+    c_int pango_font_description_get_variant(c_void* desc);
+    void pango_font_description_free(c_void* desc);
+    c_void* pango_font_description_from_string(c_char* str);
+    c_char* pango_font_description_to_string(c_void* desc);
+    void pango_font_description_set_absolute_size(c_void* desc, c_double size);
+    c_bool pango_font_description_equal(c_void* desc1, c_void* desc2);
+    c_int pango_font_description_hash(c_void* desc);
+}
+
+/* ============================================================================
+ * Pango 上下文
+ * ============================================================================ */
+extern {
+    c_void* pango_context_new();
+    c_void* pango_context_get_font_map(c_void* context);
+    void pango_context_set_font_map(c_void* context, c_void* font_map);
+    c_void* pango_context_get_font_description(c_void* context);
+    void pango_context_set_font_description(c_void* context, c_void* desc);
+    c_void* pango_context_get_language(c_void* context);
+    void pango_context_set_language(c_void* context, c_void* language);
+    c_void* pango_context_get_metrics(c_void* context, c_void* desc, c_void* language);
+    c_void* pango_context_load_font(c_void* context, c_void* desc);
+    c_void* pango_context_load_fontset(c_void* context, c_void* desc, c_void* language);
+    void pango_context_set_base_dir(c_void* context, c_int direction);
+    c_int pango_context_get_base_dir(c_void* context);
+    void pango_context_set_gravity(c_void* context, c_int gravity);
+    c_int pango_context_get_gravity(c_void* context);
+    c_int pango_context_get_gravity_hint(c_void* context);
+    void pango_context_set_gravity_hint(c_void* context, c_int hint);
+    c_void* pango_font_map_create_context(c_void* font_map);
+    c_void* pango_cairo_font_map_get_default();
+}
+
+/* ============================================================================
+ * Pango + Cairo
+ * ============================================================================ */
+extern {
+    c_void* pango_cairo_create_layout(c_void* cr);
+    void pango_cairo_show_layout(c_void* cr, c_void* layout);
+    void pango_cairo_show_layout_line(c_void* cr, c_void* line);
+    void pango_cairo_update_layout(c_void* cr, c_void* layout);
+    void pango_cairo_layout_path(c_void* cr, c_void* layout);
+    void pango_cairo_layout_line_path(c_void* cr, c_void* line);
+    void pango_cairo_error_underline_path(c_void* cr, c_double width, c_double height);
+    void pango_cairo_show_glyph_string(c_void* cr, c_void* font, c_void* glyphs);
+}
+
+/* ============================================================================
+ * Pango 字体度量
+ * ============================================================================ */
+extern {
+    void pango_font_metrics_get_ascent(c_void* metrics);
+    void pango_font_metrics_get_descent(c_void* metrics);
+    void pango_font_metrics_get_approximate_char_width(c_void* metrics);
+    void pango_font_metrics_get_approximate_digit_width(c_void* metrics);
+    void pango_font_metrics_get_strikethrough_position(c_void* metrics);
+    void pango_font_metrics_get_strikethrough_thickness(c_void* metrics);
+    void pango_font_metrics_get_underline_position(c_void* metrics);
+    void pango_font_metrics_get_underline_thickness(c_void* metrics);
+}
+
+/* ============================================================================
+ * Pango 属性列表 (用于复杂文本样式)
+ * ============================================================================ */
+extern {
+    c_void* pango_attr_list_new();
+    void pango_attr_list_insert(c_void* list, c_void* attr);
+    void pango_attr_list_insert_before(c_void* list, c_void* attr);
+    void pango_attr_list_ref(c_void* list);
+    void pango_attr_list_unref(c_void* list);
+    void pango_attr_list_copy(c_void* list);
+    c_void* pango_attr_list_filter(c_void* list, c_void* func, c_void* data);
+    void pango_attr_list_splice(c_void* list, c_void* other, c_void* pos, c_void* len);
+
+    /* 属性创建 */
+    c_void* pango_attr_language_new(c_void* language);
+    c_void* pango_attr_family_new(c_char* family);
+    c_void* pango_attr_size_new(c_int size);
+    c_void* pango_attr_size_new_absolute(c_int size);
+    c_void* pango_attr_style_new(c_int style);
+    c_void* pango_attr_weight_new(c_int weight);
+    c_void* pango_attr_stretch_new(c_int stretch);
+    c_void* pango_attr_variant_new(c_int variant);
+    c_void* pango_attr_foreground_new(c_ushort red, c_ushort green, c_ushort blue);
+    c_void* pango_attr_background_new(c_ushort red, c_ushort green, c_ushort blue);
+    c_void* pango_attr_underline_new(c_int underline);
+    c_void* pango_attr_strikethrough_new(c_bool strikethrough);
+    c_void* pango_attr_rise_new(c_int rise);
+    c_void* pango_attr_scale_new(c_double scale_factor);
+    c_void* pango_attr_font_desc_new(c_void* desc);
+    c_void* pango_attr_letter_spacing_new(c_int letter_spacing);
+    c_void* pango_attr_fallback_new(c_bool enable_fallback);
+    c_void* pango_attr_gravity_new(c_int gravity);
+    c_void* pango_attr_gravity_hint_new(c_int hint);
+    c_void* pango_attr_shape_new(c_void* ink_rect, c_void* logical_rect);
+    c_void* pango_attr_overline_new(c_int overline);
+    c_void* pango_attr_show_new(c_int show);
+}
+
+/* ============================================================================
+ * Pango 制表位
+ * ============================================================================ */
+extern {
+    c_void* pango_tab_array_new(c_int initial_size, c_bool positions_in_pixels);
+    void pango_tab_array_free(c_void* tab_array);
+    c_int pango_tab_array_get_size(c_void* tab_array);
+    void pango_tab_array_set_tab(c_void* tab_array, c_int tab_index, c_int alignment, c_int location);
+    void pango_tab_array_get_tab(c_void* tab_array, c_int tab_index, c_int* alignment, c_int* location);
+    void pango_layout_set_tabs(c_void* layout, c_void* tabs);
+}
+
+/* ============================================================================
+ * Pango 常量定义
+ * ============================================================================ */
+
+/* Pango 对齐方式 */
+public class PangoAlignment {
+    public static c_int PANGO_ALIGN_LEFT   = 0;
+    public static c_int PANGO_ALIGN_CENTER = 1;
+    public static c_int PANGO_ALIGN_RIGHT  = 2;
+}
+
+/* Pango 换行模式 */
+public class PangoWrapMode {
+    public static c_int PANGO_WRAP_WORD      = 0;
+    public static c_int PANGO_WRAP_CHAR      = 1;
+    public static c_int PANGO_WRAP_WORD_CHAR = 2;
+}
+
+/* Pango 省略模式 */
+public class PangoEllipsizeMode {
+    public static c_int PANGO_ELLIPSIZE_NONE   = 0;
+    public static c_int PANGO_ELLIPSIZE_START  = 1;
+    public static c_int PANGO_ELLIPSIZE_MIDDLE = 2;
+    public static c_int PANGO_ELLIPSIZE_END    = 3;
+}
+
+/* Pango 字体样式 */
+public class PangoStyle {
+    public static c_int PANGO_STYLE_NORMAL  = 0;
+    public static c_int PANGO_STYLE_OBLIQUE = 1;
+    public static c_int PANGO_STYLE_ITALIC  = 2;
+}
+
+/* Pango 字体粗细 */
+public class PangoWeight {
+    public static c_int PANGO_WEIGHT_THIN       = 100;
+    public static c_int PANGO_WEIGHT_ULTRALIGHT = 200;
+    public static c_int PANGO_WEIGHT_LIGHT      = 300;
+    public static c_int PANGO_WEIGHT_SEMILIGHT  = 350;
+    public static c_int PANGO_WEIGHT_BOOK       = 380;
+    public static c_int PANGO_WEIGHT_NORMAL     = 400;
+    public static c_int PANGO_WEIGHT_MEDIUM     = 500;
+    public static c_int PANGO_WEIGHT_SEMIBOLD   = 600;
+    public static c_int PANGO_WEIGHT_BOLD       = 700;
+    public static c_int PANGO_WEIGHT_ULTRABOLD  = 800;
+    public static c_int PANGO_WEIGHT_HEAVY      = 900;
+    public static c_int PANGO_WEIGHT_ULTRAHEAVY = 1000;
+}
+
+/* Pango 字体拉伸 */
+public class PangoStretch {
+    public static c_int PANGO_STRETCH_ULTRA_CONDENSED = 0;
+    public static c_int PANGO_STRETCH_EXTRA_CONDENSED = 1;
+    public static c_int PANGO_STRETCH_CONDENSED       = 2;
+    public static c_int PANGO_STRETCH_SEMI_CONDENSED  = 3;
+    public static c_int PANGO_STRETCH_NORMAL          = 4;
+    public static c_int PANGO_STRETCH_SEMI_EXPANDED   = 5;
+    public static c_int PANGO_STRETCH_EXPANDED        = 6;
+    public static c_int PANGO_STRETCH_EXTRA_EXPANDED  = 7;
+    public static c_int PANGO_STRETCH_ULTRA_EXPANDED  = 8;
+}
+
+/* Pango 下划线样式 */
+public class PangoUnderline {
+    public static c_int PANGO_UNDERLINE_NONE        = 0;
+    public static c_int PANGO_UNDERLINE_SINGLE      = 1;
+    public static c_int PANGO_UNDERLINE_DOUBLE      = 2;
+    public static c_int PANGO_UNDERLINE_LOW         = 3;
+    public static c_int PANGO_UNDERLINE_ERROR       = 4;
+}
+
+/* Pango 方向 */
+public class PangoDirection {
+    public static c_int PANGO_DIRECTION_LTR = 0;
+    public static c_int PANGO_DIRECTION_RTL = 1;
+    public static c_int PANGO_DIRECTION_TTB_LTR = 2;
+    public static c_int PANGO_DIRECTION_TTB_RTL = 3;
+    public static c_int PANGO_DIRECTION_WEAK_LTR = 4;
+    public static c_int PANGO_DIRECTION_WEAK_RTL = 5;
+    public static c_int PANGO_DIRECTION_NEUTRAL = 6;
+}
+
+/* PANGO_SCALE 常量 - Pango 内部尺寸缩放因子 */
+public class PangoScale {
+    public static c_int PANGO_SCALE = 1024;
+}

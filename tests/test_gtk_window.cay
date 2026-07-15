@@ -1,0 +1,90 @@
+/**
+ * test_gtk_window.cay - caygtk GTK4 链接与信号回调验证用例
+ *
+ * 验证点:
+ *   1. GTK4 库链接成功(所有依赖库符号可解析)
+ *   2. Cavvy 静态方法作为 GTK 信号回调能正常工作
+ *   3. g_main_loop 事件循环正常运转(窗口可见、点按钮触发回调、关窗口退出)
+ *
+ * 注意:
+ *   Cavvy 的函数指针值是 16 字节闭包结构,不能直接传给 GTK 的 GCallback。
+ *   本项目通过 src/gtk_signal_shim.c 里的 cavy_signal_connect_data 桥接,
+ *   在 C 侧解包出裸函数指针后再调用 g_signal_connect_data。
+ *
+ * 运行依赖: C:\msys64\mingw64\bin 在 PATH 中(运行时 DLL 所在)
+ */
+
+#include "GLib.cay"
+#include "GTK.cay"
+
+/* Cavvy 闭包 -> GTK 裸 C 函数指针桥接(定义在 src/gtk_signal_shim.c) */
+extern {
+    c_ulong cavy_signal_connect_data(c_void* instance, c_char* detailed_signal,
+                                     fn(c_void*, c_void*) -> void c_handler,
+                                     c_void* data, c_void* destroy_data,
+                                     c_int connect_flags);
+}
+
+/* 全局状态(回调需要访问的控件) */
+public class AppState {
+    public static c_void* window = null;
+    public static c_void* label = null;
+    public static c_void* loop = null;
+    public static int clickCount = 0;
+}
+
+/**
+ * 按钮点击回调
+ * 签名: (GtkButton*, gpointer) -> void
+ */
+public class Handlers {
+    public static void on_clicked(c_void* button, c_void* user_data) {
+        AppState.clickCount = AppState.clickCount + 1;
+        String text = "点击次数: " + (String)AppState.clickCount;
+        gtk_label_set_text(AppState.label, text.c_str());
+    }
+
+    /**
+     * 窗口销毁回调 - 退出主循环
+     */
+    public static void on_destroy(c_void* widget, c_void* user_data) {
+        g_main_loop_quit(AppState.loop);
+    }
+}
+
+public int main() {
+    gtk_init();
+
+    c_void* window = gtk_window_new();
+    gtk_window_set_title(window, "caygtk 链接验证".c_str());
+    gtk_window_set_default_size(window, 360, 200);
+
+    /* 垂直布局盒,间距 12 */
+    c_void* box = gtk_box_new((int)(1), 12);
+    gtk_widget_set_margin_start(box, 16);
+    gtk_widget_set_margin_end(box, 16);
+    gtk_widget_set_margin_top(box, 16);
+    gtk_widget_set_margin_bottom(box, 16);
+
+    c_void* label = gtk_label_new("点击下方按钮测试信号回调".c_str());
+    gtk_box_append(box, label);
+
+    c_void* button = gtk_button_new_with_label("点我".c_str());
+    gtk_box_append(box, button);
+
+    gtk_window_set_child(window, box);
+
+    AppState.window = window;
+    AppState.label = label;
+    AppState.loop = g_main_loop_new(null, false);
+
+    /* 必须用 cavy_signal_connect_data 桥接,不能直接传 Handlers.on_clicked 给 g_signal_connect_data */
+    cavy_signal_connect_data(button, "clicked".c_str(), Handlers.on_clicked, null, null, 0);
+    cavy_signal_connect_data(window, "destroy".c_str(), Handlers.on_destroy, null, null, 0);
+
+    gtk_window_present(window);
+    g_main_loop_run(AppState.loop);
+
+    g_main_loop_unref(AppState.loop);
+    return 0;
+}

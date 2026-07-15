@@ -1,0 +1,1474 @@
+/**
+ * GTK.cay - GTK4 核心控件库 FFI 声明
+ *
+ * GTK4 (GIMP Toolkit) 是一个跨平台的 GUI 工具包。
+ * 本文件提供 GTK4 核心控件的 FFI 外部函数声明，
+ * 包括窗口、布局容器、按钮、文本控件、对话框等。
+ *
+ * 版本: 1.0
+ * 依赖: GLib.cay, GObject.cay, Cairo.cay, Pango.cay, GDK.cay, GSK.cay
+ *
+ * 使用方式:
+ *   GTK4 推荐使用 GtkApplication 模式。
+ *   所有 GObject 指针类型使用 c_void* 表示。
+ */
+
+/* ============================================================================
+ * GTK 初始化 (传统方式 - 推荐用 GtkApplication)
+ * ============================================================================ */
+extern {
+    void gtk_init();
+    c_bool gtk_init_check();
+}
+
+/* ============================================================================
+ * ===== GTK 应用 (GtkApplication) =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_application_new(c_char* application_id, c_int flags);
+    c_int g_application_run(c_void* application, c_int argc, c_void* argv);
+    void g_application_quit(c_void* application);
+    void g_application_hold(c_void* application);
+    void g_application_release(c_void* application);
+    c_bool g_application_register(c_void* application, c_void* cancellable, c_void** error);
+    c_void* g_application_get_active_window(c_void* application);
+    c_void* g_application_get_windows(c_void* application);
+    void g_application_add_window(c_void* application, c_void* window);
+    void g_application_remove_window(c_void* application, c_void* window);
+    c_bool g_application_get_is_busy(c_void* application);
+    void g_application_mark_busy(c_void* application);
+    void g_application_unmark_busy(c_void* application);
+}
+
+/* ============================================================================
+ * ===== GtkWindow 窗口 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_window_new();
+    c_void* gtk_window_get_title(c_void* window);
+    void gtk_window_set_title(c_void* window, c_char* title);
+    void gtk_window_set_default_size(c_void* window, c_int width, c_int height);
+    void gtk_window_get_default_size(c_void* window, c_int* width, c_int* height);
+    void gtk_window_set_resizable(c_void* window, c_bool resizable);
+    c_bool gtk_window_get_resizable(c_void* window);
+    void gtk_window_set_decorated(c_void* window, c_bool decorated);
+    c_bool gtk_window_get_decorated(c_void* window);
+    void gtk_window_set_modal(c_void* window, c_bool modal);
+    c_bool gtk_window_get_modal(c_void* window);
+    void gtk_window_set_transient_for(c_void* window, c_void* parent);
+    c_void* gtk_window_get_transient_for(c_void* window);
+    void gtk_window_set_destroy_with_parent(c_void* window, c_bool setting);
+    c_bool gtk_window_get_destroy_with_parent(c_void* window);
+
+    /* 窗口状态 */
+    void gtk_window_present(c_void* window);
+    void gtk_window_close(c_void* window);
+    void gtk_window_destroy(c_void* window);
+    void gtk_window_fullscreen(c_void* window);
+    void gtk_window_unfullscreen(c_void* window);
+    void gtk_window_maximize(c_void* window);
+    void gtk_window_unmaximize(c_void* window);
+    void gtk_window_minimize(c_void* window);
+    void gtk_window_unminimize(c_void* window);
+    c_bool gtk_window_is_maximized(c_void* window);
+    c_bool gtk_window_is_fullscreen(c_void* window);
+    c_bool gtk_window_is_active(c_void* window);
+
+    /* 子控件 */
+    void gtk_window_set_child(c_void* window, c_void* child);
+    c_void* gtk_window_get_child(c_void* window);
+    void gtk_window_set_titlebar(c_void* window, c_void* titlebar);
+    c_void* gtk_window_get_titlebar(c_void* window);
+
+    /* 焦点 */
+    c_void* gtk_window_get_focus(c_void* window);
+    void gtk_window_set_focus(c_void* window, c_void* focus);
+
+    /* 默认 */
+    void gtk_window_set_default(c_void* window, c_void* default_widget);
+    c_void* gtk_window_get_default_widget(c_void* window);
+
+    /* 应用 */
+    c_void* gtk_window_get_application(c_void* window);
+    void gtk_window_set_application(c_void* window, c_void* application);
+    c_void* gtk_application_window_new(c_void* application);
+
+    /* 窗口列表 */
+    c_void* gtk_window_list_toplevels();
+    c_void* gtk_window_get_display(c_void* window);
+}
+
+/* ============================================================================
+ * ===== GtkWidget 基础控件 =====
+ * ============================================================================ */
+extern {
+    /* 可见性 */
+    void gtk_widget_show(c_void* widget);
+    void gtk_widget_hide(c_void* widget);
+    void gtk_widget_set_visible(c_void* widget, c_bool visible);
+    c_bool gtk_widget_get_visible(c_void* widget);
+
+    /* 交互 */
+    void gtk_widget_set_sensitive(c_void* widget, c_bool sensitive);
+    c_bool gtk_widget_get_sensitive(c_void* widget);
+    c_bool gtk_widget_is_sensitive(c_void* widget);
+    void gtk_widget_set_can_focus(c_void* widget, c_bool can_focus);
+    c_bool gtk_widget_get_can_focus(c_void* widget);
+    void gtk_widget_set_can_target(c_void* widget, c_bool can_target);
+    c_bool gtk_widget_get_can_target(c_void* widget);
+    void gtk_widget_set_focusable(c_void* widget, c_bool focusable);
+    c_bool gtk_widget_get_focusable(c_void* widget);
+
+    /* 尺寸请求 */
+    void gtk_widget_set_size_request(c_void* widget, c_int width, c_int height);
+    void gtk_widget_get_size_request(c_void* widget, c_int* width, c_int* height);
+    c_int gtk_widget_get_width(c_void* widget);
+    c_int gtk_widget_get_height(c_void* widget);
+    c_int gtk_widget_get_allocated_baseline(c_void* widget);
+
+    /* CSS 类 */
+    void gtk_widget_add_css_class(c_void* widget, c_char* css_class);
+    void gtk_widget_remove_css_class(c_void* widget, c_char* css_class);
+    c_bool gtk_widget_has_css_class(c_void* widget, c_char* css_class);
+    c_void* gtk_widget_get_css_classes(c_void* widget);
+    void gtk_widget_set_css_classes(c_void* widget, c_void* classes);
+
+    /* 样式 */
+    c_void* gtk_widget_get_style_context(c_void* widget);
+    void gtk_widget_set_cursor(c_void* widget, c_void* cursor);
+    c_bool gtk_widget_get_cursor(c_void* widget);
+
+    /* 边距 */
+    void gtk_widget_set_margin_start(c_void* widget, c_int margin);
+    c_int gtk_widget_get_margin_start(c_void* widget);
+    void gtk_widget_set_margin_end(c_void* widget, c_int margin);
+    c_int gtk_widget_get_margin_end(c_void* widget);
+    void gtk_widget_set_margin_top(c_void* widget, c_int margin);
+    c_int gtk_widget_get_margin_top(c_void* widget);
+    void gtk_widget_set_margin_bottom(c_void* widget, c_int margin);
+    c_int gtk_widget_get_margin_bottom(c_void* widget);
+
+    /* 对齐和扩展 */
+    void gtk_widget_set_halign(c_void* widget, c_int align);
+    c_int gtk_widget_get_halign(c_void* widget);
+    void gtk_widget_set_valign(c_void* widget, c_int align);
+    c_int gtk_widget_get_valign(c_void* widget);
+    void gtk_widget_set_hexpand(c_void* widget, c_bool expand);
+    c_bool gtk_widget_get_hexpand(c_void* widget);
+    void gtk_widget_set_vexpand(c_void* widget, c_bool expand);
+    c_bool gtk_widget_get_vexpand(c_void* widget);
+    void gtk_widget_set_hexpand_set(c_void* widget, c_bool set);
+    c_bool gtk_widget_get_hexpand_set(c_void* widget);
+    void gtk_widget_set_vexpand_set(c_void* widget, c_bool set);
+    c_bool gtk_widget_get_vexpand_set(c_void* widget);
+
+    /* 工具提示 */
+    void gtk_widget_set_tooltip_text(c_void* widget, c_char* text);
+    c_char* gtk_widget_get_tooltip_text(c_void* widget);
+    void gtk_widget_set_has_tooltip(c_void* widget, c_bool has_tooltip);
+    c_bool gtk_widget_get_has_tooltip(c_void* widget);
+
+    /* 层级关系 */
+    c_void* gtk_widget_get_parent(c_void* widget);
+    c_bool gtk_widget_is_ancestor(c_void* widget, c_void* ancestor);
+    c_void* gtk_widget_get_ancestor(c_void* widget, c_void* widget_type);
+    c_void* gtk_widget_get_native(c_void* widget);
+    c_void* gtk_widget_get_root(c_void* widget);
+    c_void* gtk_widget_get_display(c_void* widget);
+
+    /* 重绘和队列 */
+    void gtk_widget_queue_draw(c_void* widget);
+    void gtk_widget_queue_resize(c_void* widget);
+    void gtk_widget_queue_allocate(c_void* widget);
+    c_bool gtk_widget_get_child_visible(c_void* widget);
+    void gtk_widget_set_child_visible(c_void* widget, c_bool visible);
+
+    /* 焦点 */
+    c_bool gtk_widget_grab_focus(c_void* widget);
+    c_bool gtk_widget_has_focus(c_void* widget);
+    c_bool gtk_widget_is_focus(c_void* widget);
+    c_void* gtk_widget_get_focus_child(c_void* widget);
+    void gtk_widget_set_focus_child(c_void* widget, c_void* child);
+    c_bool gtk_widget_child_focus(c_void* widget, c_int direction);
+
+    /* 事件控制器 */
+    void gtk_widget_add_controller(c_void* widget, c_void* controller);
+    void gtk_widget_remove_controller(c_void* widget, c_void* controller);
+    c_void* gtk_widget_observe_controllers(c_void* widget);
+
+    /* 剪贴板 */
+    c_void* gtk_widget_get_clipboard(c_void* widget);
+
+    /* 缩放 */
+    c_int gtk_widget_get_scale_factor(c_void* widget);
+
+    /* Pango 布局 */
+    c_void* gtk_widget_create_pango_layout(c_void* widget, c_char* text);
+    c_void* gtk_widget_get_pango_context(c_void* widget);
+
+    /* 颜色 */
+    c_void* gtk_widget_get_color(c_void* widget);
+
+    /* 名称 */
+    void gtk_widget_set_name(c_void* widget, c_char* name);
+    c_char* gtk_widget_get_name(c_void* widget);
+}
+
+/* ============================================================================
+ * ===== GtkBox 水平/垂直布局盒 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_box_new(c_int orientation, c_int spacing);
+    void gtk_box_append(c_void* box, c_void* child);
+    void gtk_box_prepend(c_void* box, c_void* child);
+    void gtk_box_remove(c_void* box, c_void* child);
+    void gtk_box_insert_child_after(c_void* box, c_void* child, c_void* after_sibling);
+    void gtk_box_set_spacing(c_void* box, c_int spacing);
+    c_int gtk_box_get_spacing(c_void* box);
+    void gtk_box_set_homogeneous(c_void* box, c_bool homogeneous);
+    c_bool gtk_box_get_homogeneous(c_void* box);
+    void gtk_box_reorder_child_after(c_void* box, c_void* child, c_void* after_sibling);
+}
+
+/* ============================================================================
+ * ===== GtkGrid 网格布局 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_grid_new();
+    void gtk_grid_attach(c_void* grid, c_void* child, c_int column, c_int row, c_int width, c_int height);
+    void gtk_grid_attach_next_to(c_void* grid, c_void* child, c_void* sibling, c_int side, c_int width, c_int height);
+    void gtk_grid_remove(c_void* grid, c_void* child);
+    void gtk_grid_set_row_spacing(c_void* grid, c_int spacing);
+    c_int gtk_grid_get_row_spacing(c_void* grid);
+    void gtk_grid_set_column_spacing(c_void* grid, c_int spacing);
+    c_int gtk_grid_get_column_spacing(c_void* grid);
+    void gtk_grid_set_row_homogeneous(c_void* grid, c_bool homogeneous);
+    c_bool gtk_grid_get_row_homogeneous(c_void* grid);
+    void gtk_grid_set_column_homogeneous(c_void* grid, c_bool homogeneous);
+    c_bool gtk_grid_get_column_homogeneous(c_void* grid);
+    c_void* gtk_grid_get_child_at(c_void* grid, c_int column, c_int row);
+    void gtk_grid_insert_row(c_void* grid, c_int position);
+    void gtk_grid_insert_column(c_void* grid, c_int position);
+    void gtk_grid_remove_row(c_void* grid, c_int position);
+    void gtk_grid_remove_column(c_void* grid, c_int position);
+    void gtk_grid_set_baseline_row(c_void* grid, c_int row);
+    c_int gtk_grid_get_baseline_row(c_void* grid);
+}
+
+/* ============================================================================
+ * ===== GtkScrolledWindow 滚动窗口 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_scrolled_window_new();
+    void gtk_scrolled_window_set_child(c_void* scrolled, c_void* child);
+    c_void* gtk_scrolled_window_get_child(c_void* scrolled);
+    void gtk_scrolled_window_set_policy(c_void* scrolled, c_int hscrollbar_policy, c_int vscrollbar_policy);
+    void gtk_scrolled_window_get_policy(c_void* scrolled, c_int* hscrollbar_policy, c_int* vscrollbar_policy);
+    void gtk_scrolled_window_set_min_content_width(c_void* scrolled, c_int width);
+    c_int gtk_scrolled_window_get_min_content_width(c_void* scrolled);
+    void gtk_scrolled_window_set_min_content_height(c_void* scrolled, c_int height);
+    c_int gtk_scrolled_window_get_min_content_height(c_void* scrolled);
+    void gtk_scrolled_window_set_propagate_natural_width(c_void* scrolled, c_bool propagate);
+    c_bool gtk_scrolled_window_get_propagate_natural_width(c_void* scrolled);
+    void gtk_scrolled_window_set_propagate_natural_height(c_void* scrolled, c_bool propagate);
+    c_bool gtk_scrolled_window_get_propagate_natural_height(c_void* scrolled);
+    void gtk_scrolled_window_set_has_frame(c_void* scrolled, c_bool has_frame);
+    c_bool gtk_scrolled_window_get_has_frame(c_void* scrolled);
+    void gtk_scrolled_window_set_overlay_scrolling(c_void* scrolled, c_bool overlay);
+    c_bool gtk_scrolled_window_get_overlay_scrolling(c_void* scrolled);
+    c_void* gtk_scrolled_window_get_vadjustment(c_void* scrolled);
+    c_void* gtk_scrolled_window_get_hadjustment(c_void* scrolled);
+}
+
+/* ============================================================================
+ * ===== GtkPaned 可拆分面板 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_paned_new(c_int orientation);
+    void gtk_paned_set_start_child(c_void* paned, c_void* child);
+    c_void* gtk_paned_get_start_child(c_void* paned);
+    void gtk_paned_set_end_child(c_void* paned, c_void* child);
+    c_void* gtk_paned_get_end_child(c_void* paned);
+    void gtk_paned_set_position(c_void* paned, c_int position);
+    c_int gtk_paned_get_position(c_void* paned);
+    void gtk_paned_set_wide_handle(c_void* paned, c_bool wide);
+    c_bool gtk_paned_get_wide_handle(c_void* paned);
+    void gtk_paned_set_resize_start_child(c_void* paned, c_bool resize);
+    c_bool gtk_paned_get_resize_start_child(c_void* paned);
+    void gtk_paned_set_resize_end_child(c_void* paned, c_bool resize);
+    c_bool gtk_paned_get_resize_end_child(c_void* paned);
+    void gtk_paned_set_shrink_start_child(c_void* paned, c_bool resize);
+    c_bool gtk_paned_get_shrink_start_child(c_void* paned);
+    void gtk_paned_set_shrink_end_child(c_void* paned, c_bool resize);
+    c_bool gtk_paned_get_shrink_end_child(c_void* paned);
+}
+
+/* ============================================================================
+ * ===== GtkNotebook 标签页 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_notebook_new();
+    void gtk_notebook_append_page(c_void* notebook, c_void* child, c_void* tab_label);
+    void gtk_notebook_prepend_page(c_void* notebook, c_void* child, c_void* tab_label);
+    void gtk_notebook_insert_page(c_void* notebook, c_void* child, c_void* tab_label, c_int position);
+    void gtk_notebook_remove_page(c_void* notebook, c_int position);
+    c_int gtk_notebook_get_current_page(c_void* notebook);
+    void gtk_notebook_set_current_page(c_void* notebook, c_int page_num);
+    void gtk_notebook_next_page(c_void* notebook);
+    void gtk_notebook_prev_page(c_void* notebook);
+    c_int gtk_notebook_get_n_pages(c_void* notebook);
+    c_void* gtk_notebook_get_nth_page(c_void* notebook, c_int page_num);
+    void gtk_notebook_set_tab_label(c_void* notebook, c_void* child, c_void* tab_label);
+    c_void* gtk_notebook_get_tab_label(c_void* notebook, c_void* child);
+    void gtk_notebook_set_tab_reorderable(c_void* notebook, c_void* child, c_bool reorderable);
+    c_bool gtk_notebook_get_tab_reorderable(c_void* notebook, c_void* child);
+    void gtk_notebook_set_tab_detachable(c_void* notebook, c_void* child, c_bool detachable);
+    c_bool gtk_notebook_get_tab_detachable(c_void* notebook, c_void* child);
+    void gtk_notebook_set_show_tabs(c_void* notebook, c_bool show_tabs);
+    c_bool gtk_notebook_get_show_tabs(c_void* notebook);
+    void gtk_notebook_set_show_border(c_void* notebook, c_bool show_border);
+    c_bool gtk_notebook_get_show_border(c_void* notebook);
+    void gtk_notebook_set_scrollable(c_void* notebook, c_bool scrollable);
+    c_bool gtk_notebook_get_scrollable(c_void* notebook);
+    void gtk_notebook_popup_enable(c_void* notebook);
+    void gtk_notebook_popup_disable(c_void* notebook);
+    c_void* gtk_notebook_get_tab_bar(c_void* notebook);
+}
+
+/* ============================================================================
+ * ===== GtkStack + GtkStackSwitcher 堆叠容器 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_stack_new();
+    void gtk_stack_add_named(c_void* stack, c_void* child, c_char* name);
+    void gtk_stack_add_titled(c_void* stack, c_void* child, c_char* name, c_char* title);
+    c_void* gtk_stack_get_child_by_name(c_void* stack, c_char* name);
+    void gtk_stack_set_visible_child(c_void* stack, c_void* child);
+    c_void* gtk_stack_get_visible_child(c_void* stack);
+    void gtk_stack_set_visible_child_name(c_void* stack, c_char* name);
+    c_char* gtk_stack_get_visible_child_name(c_void* stack);
+    void gtk_stack_set_homogeneous(c_void* stack, c_bool homogeneous);
+    c_bool gtk_stack_get_homogeneous(c_void* stack);
+    void gtk_stack_set_hhomogeneous(c_void* stack, c_bool homogeneous);
+    c_bool gtk_stack_get_hhomogeneous(c_void* stack);
+    void gtk_stack_set_vhomogeneous(c_void* stack, c_bool homogeneous);
+    c_bool gtk_stack_get_vhomogeneous(c_void* stack);
+    void gtk_stack_set_interpolate_size(c_void* stack, c_bool interpolate);
+    c_bool gtk_stack_get_interpolate_size(c_void* stack);
+    void gtk_stack_set_transition_type(c_void* stack, c_int transition);
+    c_int gtk_stack_get_transition_type(c_void* stack);
+    void gtk_stack_set_transition_duration(c_void* stack, c_uint duration);
+    c_uint gtk_stack_get_transition_duration(c_void* stack);
+
+    c_void* gtk_stack_switcher_new();
+    void gtk_stack_switcher_set_stack(c_void* switcher, c_void* stack);
+    c_void* gtk_stack_switcher_get_stack(c_void* switcher);
+}
+
+/* ============================================================================
+ * ===== GtkOverlay 叠加层 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_overlay_new();
+    void gtk_overlay_set_child(c_void* overlay, c_void* child);
+    c_void* gtk_overlay_get_child(c_void* overlay);
+    void gtk_overlay_add_overlay(c_void* overlay, c_void* widget);
+    void gtk_overlay_remove_overlay(c_void* overlay, c_void* widget);
+    c_bool gtk_overlay_get_clip_overlay(c_void* overlay, c_void* widget);
+    void gtk_overlay_set_clip_overlay(c_void* overlay, c_void* widget, c_bool clip_overlay);
+}
+
+/* ============================================================================
+ * ===== GtkFrame 框架 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_frame_new(c_char* label);
+    void gtk_frame_set_child(c_void* frame, c_void* child);
+    c_void* gtk_frame_get_child(c_void* frame);
+    void gtk_frame_set_label(c_void* frame, c_char* label);
+    c_char* gtk_frame_get_label(c_void* frame);
+    void gtk_frame_set_label_widget(c_void* frame, c_void* label_widget);
+    c_void* gtk_frame_get_label_widget(c_void* frame);
+    void gtk_frame_set_label_align(c_void* frame, c_float xalign);
+    c_float gtk_frame_get_label_align(c_void* frame);
+}
+
+/* ============================================================================
+ * ===== GtkExpander 可展开区域 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_expander_new(c_char* label);
+    void gtk_expander_set_expanded(c_void* expander, c_bool expanded);
+    c_bool gtk_expander_get_expanded(c_void* expander);
+    void gtk_expander_set_label(c_void* expander, c_char* label);
+    c_char* gtk_expander_get_label(c_void* expander);
+    void gtk_expander_set_label_widget(c_void* expander, c_void* label_widget);
+    c_void* gtk_expander_get_label_widget(c_void* expander);
+    void gtk_expander_set_child(c_void* expander, c_void* child);
+    c_void* gtk_expander_get_child(c_void* expander);
+    void gtk_expander_set_resize_toplevel(c_void* expander, c_bool resize);
+    c_bool gtk_expander_get_resize_toplevel(c_void* expander);
+}
+
+/* ============================================================================
+ * ===== GtkRevealer 揭示器 (动画显示/隐藏) =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_revealer_new();
+    void gtk_revealer_set_child(c_void* revealer, c_void* child);
+    c_void* gtk_revealer_get_child(c_void* revealer);
+    void gtk_revealer_set_reveal_child(c_void* revealer, c_bool reveal);
+    c_bool gtk_revealer_get_reveal_child(c_void* revealer);
+    void gtk_revealer_set_transition_duration(c_void* revealer, c_uint duration);
+    c_uint gtk_revealer_get_transition_duration(c_void* revealer);
+    void gtk_revealer_set_transition_type(c_void* revealer, c_int transition);
+    c_int gtk_revealer_get_transition_type(c_void* revealer);
+    c_bool gtk_revealer_get_child_revealed(c_void* revealer);
+}
+
+/* ============================================================================
+ * ===== GtkHeaderBar 标题栏 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_header_bar_new();
+    void gtk_header_bar_set_title(c_void* bar, c_char* title);
+    c_char* gtk_header_bar_get_title(c_void* bar);
+    void gtk_header_bar_set_subtitle(c_void* bar, c_char* subtitle);
+    c_char* gtk_header_bar_get_subtitle(c_void* bar);
+    void gtk_header_bar_pack_start(c_void* bar, c_void* child);
+    void gtk_header_bar_pack_end(c_void* bar, c_void* child);
+    void gtk_header_bar_remove(c_void* bar, c_void* child);
+    void gtk_header_bar_set_show_title_buttons(c_void* bar, c_bool show);
+    c_bool gtk_header_bar_get_show_title_buttons(c_void* bar);
+    void gtk_header_bar_set_decoration_layout(c_void* bar, c_char* layout);
+    c_char* gtk_header_bar_get_decoration_layout(c_void* bar);
+}
+
+/* ============================================================================
+ * ===== GtkActionBar 操作栏 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_action_bar_new();
+    void gtk_action_bar_pack_start(c_void* bar, c_void* child);
+    void gtk_action_bar_pack_end(c_void* bar, c_void* child);
+    void gtk_action_bar_remove(c_void* bar, c_void* child);
+    c_void* gtk_action_bar_get_center_widget(c_void* bar);
+    void gtk_action_bar_set_center_widget(c_void* bar, c_void* child);
+}
+
+/* ============================================================================
+ * ===== GtkCenterBox 居中布局 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_center_box_new();
+    void gtk_center_box_set_start_widget(c_void* box, c_void* widget);
+    c_void* gtk_center_box_get_start_widget(c_void* box);
+    void gtk_center_box_set_center_widget(c_void* box, c_void* widget);
+    c_void* gtk_center_box_get_center_widget(c_void* box);
+    void gtk_center_box_set_end_widget(c_void* box, c_void* widget);
+    c_void* gtk_center_box_get_end_widget(c_void* box);
+}
+
+/* ============================================================================
+ * ===== GtkButton 按钮 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_button_new();
+    c_void* gtk_button_new_with_label(c_char* label);
+    c_void* gtk_button_new_from_icon_name(c_char* icon_name);
+    void gtk_button_set_child(c_void* button, c_void* child);
+    c_void* gtk_button_get_child(c_void* button);
+    void gtk_button_set_label(c_void* button, c_char* label);
+    c_char* gtk_button_get_label(c_void* button);
+    void gtk_button_set_has_frame(c_void* button, c_bool has_frame);
+    c_bool gtk_button_get_has_frame(c_void* button);
+    void gtk_button_set_icon_name(c_void* button, c_char* icon_name);
+    c_char* gtk_button_get_icon_name(c_void* button);
+    void gtk_button_set_use_underline(c_void* button, c_bool use_underline);
+    c_bool gtk_button_get_use_underline(c_void* button);
+}
+
+/* ============================================================================
+ * ===== GtkToggleButton/GtkCheckButton/GtkRadioButton 切换按钮 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_toggle_button_new();
+    c_void* gtk_toggle_button_new_with_label(c_char* label);
+    void gtk_toggle_button_set_active(c_void* button, c_bool active);
+    c_bool gtk_toggle_button_get_active(c_void* button);
+    void gtk_toggle_button_set_group(c_void* button, c_void* group);
+
+    c_void* gtk_check_button_new();
+    c_void* gtk_check_button_new_with_label(c_char* label);
+    void gtk_check_button_set_active(c_void* button, c_bool active);
+    c_bool gtk_check_button_get_active(c_void* button);
+    void gtk_check_button_set_group(c_void* button, c_void* group);
+    void gtk_check_button_set_inconsistent(c_void* button, c_bool inconsistent);
+    c_bool gtk_check_button_get_inconsistent(c_void* button);
+
+    c_void* gtk_radio_button_new(c_void* group);
+    c_void* gtk_radio_button_new_with_label(c_void* group, c_char* label);
+    void gtk_radio_button_set_group(c_void* button, c_void* group);
+    c_void* gtk_radio_button_get_group(c_void* button);
+}
+
+/* ============================================================================
+ * ===== GtkSwitch 开关 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_switch_new();
+    void gtk_switch_set_active(c_void* sw, c_bool active);
+    c_bool gtk_switch_get_active(c_void* sw);
+    void gtk_switch_set_state(c_void* sw, c_bool state);
+    c_bool gtk_switch_get_state(c_void* sw);
+}
+
+/* ============================================================================
+ * ===== GtkMenuButton 菜单按钮 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_menu_button_new();
+    void gtk_menu_button_set_popover(c_void* button, c_void* popover);
+    c_void* gtk_menu_button_get_popover(c_void* button);
+    void gtk_menu_button_set_menu_model(c_void* button, c_void* menu_model);
+    c_void* gtk_menu_button_get_menu_model(c_void* button);
+    void gtk_menu_button_set_icon_name(c_void* button, c_char* icon_name);
+    c_char* gtk_menu_button_get_icon_name(c_void* button);
+    void gtk_menu_button_set_label(c_void* button, c_char* label);
+    c_char* gtk_menu_button_get_label(c_void* button);
+    void gtk_menu_button_set_direction(c_void* button, c_int direction);
+    c_int gtk_menu_button_get_direction(c_void* button);
+    void gtk_menu_button_set_always_show_arrow(c_void* button, c_bool always);
+    c_bool gtk_menu_button_get_always_show_arrow(c_void* button);
+}
+
+/* ============================================================================
+ * ===== GtkLinkButton 链接按钮 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_link_button_new(c_char* uri);
+    c_void* gtk_link_button_new_with_label(c_char* uri, c_char* label);
+    c_char* gtk_link_button_get_uri(c_void* button);
+    void gtk_link_button_set_uri(c_void* button, c_char* uri);
+    c_bool gtk_link_button_get_visited(c_void* button);
+    void gtk_link_button_set_visited(c_void* button, c_bool visited);
+}
+
+/* ============================================================================
+ * ===== GtkLabel 标签 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_label_new(c_char* str);
+    void gtk_label_set_text(c_void* label, c_char* str);
+    c_char* gtk_label_get_text(c_void* label);
+    void gtk_label_set_markup(c_void* label, c_char* str);
+    c_char* gtk_label_get_label(c_void* label);
+    void gtk_label_set_selectable(c_void* label, c_bool selectable);
+    c_bool gtk_label_get_selectable(c_void* label);
+    void gtk_label_set_wrap(c_void* label, c_bool wrap);
+    c_bool gtk_label_get_wrap(c_void* label);
+    void gtk_label_set_wrap_mode(c_void* label, c_int wrap_mode);
+    c_int gtk_label_get_wrap_mode(c_void* label);
+    void gtk_label_set_xalign(c_void* label, c_float xalign);
+    c_float gtk_label_get_xalign(c_void* label);
+    void gtk_label_set_yalign(c_void* label, c_float yalign);
+    c_float gtk_label_get_yalign(c_void* label);
+    void gtk_label_set_ellipsize(c_void* label, c_int mode);
+    c_int gtk_label_get_ellipsize(c_void* label);
+    void gtk_label_set_max_width_chars(c_void* label, c_int n_chars);
+    c_int gtk_label_get_max_width_chars(c_void* label);
+    void gtk_label_set_lines(c_void* label, c_int lines);
+    c_int gtk_label_get_lines(c_void* label);
+    void gtk_label_set_justify(c_void* label, c_int justify);
+    c_int gtk_label_get_justify(c_void* label);
+    void gtk_label_set_use_markup(c_void* label, c_bool use_markup);
+    c_bool gtk_label_get_use_markup(c_void* label);
+    void gtk_label_set_use_underline(c_void* label, c_bool use_underline);
+    c_bool gtk_label_get_use_underline(c_void* label);
+    void gtk_label_set_single_line_mode(c_void* label, c_bool single_line);
+    c_bool gtk_label_get_single_line_mode(c_void* label);
+    c_bool gtk_label_select_region(c_void* label, c_int start_offset, c_int end_offset);
+    c_bool gtk_label_get_selection_bounds(c_void* label, c_int* start, c_int* end);
+}
+
+/* ============================================================================
+ * ===== GtkEntry 单行文本输入 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_entry_new();
+    void gtk_entry_set_text(c_void* entry, c_char* text);
+    c_char* gtk_entry_get_text(c_void* entry);
+    void gtk_entry_set_placeholder_text(c_void* entry, c_char* text);
+    c_char* gtk_entry_get_placeholder_text(c_void* entry);
+    void gtk_entry_set_visibility(c_void* entry, c_bool visible);
+    c_bool gtk_entry_get_visibility(c_void* entry);
+    void gtk_entry_set_invisible_char(c_void* entry, c_uint ch);
+    c_uint gtk_entry_get_invisible_char(c_void* entry);
+    void gtk_entry_set_max_length(c_void* entry, c_int max);
+    c_int gtk_entry_get_max_length(c_void* entry);
+    void gtk_entry_set_alignment(c_void* entry, c_float xalign);
+    c_float gtk_entry_get_alignment(c_void* entry);
+    void gtk_entry_set_width_chars(c_void* entry, c_int n_chars);
+    c_int gtk_entry_get_width_chars(c_void* entry);
+    void gtk_entry_set_activates_default(c_void* entry, c_bool setting);
+    c_bool gtk_entry_get_activates_default(c_void* entry);
+    void gtk_entry_set_has_frame(c_void* entry, c_bool setting);
+    c_bool gtk_entry_get_has_frame(c_void* entry);
+    void gtk_entry_set_enable_undo(c_void* entry, c_bool enable);
+    c_bool gtk_entry_get_enable_undo(c_void* entry);
+    void gtk_entry_set_overwrite_mode(c_void* entry, c_bool overwrite);
+    c_bool gtk_entry_get_overwrite_mode(c_void* entry);
+    void gtk_entry_set_progress_fraction(c_void* entry, c_double fraction);
+    c_double gtk_entry_get_progress_fraction(c_void* entry);
+    void gtk_entry_set_icon_from_icon_name(c_void* entry, c_int icon_pos, c_char* icon_name);
+    void gtk_entry_set_input_purpose(c_void* entry, c_int purpose);
+    c_int gtk_entry_get_input_purpose(c_void* entry);
+    void gtk_entry_set_input_hints(c_void* entry, c_int hints);
+    c_int gtk_entry_get_input_hints(c_void* entry);
+    c_int gtk_entry_get_text_length(c_void* entry);
+}
+
+/* ============================================================================
+ * ===== GtkSearchEntry 搜索输入框 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_search_entry_new();
+    void gtk_search_entry_set_search_delay(c_void* entry, c_uint delay);
+    c_uint gtk_search_entry_get_search_delay(c_void* entry);
+    void gtk_search_entry_set_key_capture_widget(c_void* entry, c_void* widget);
+    c_void* gtk_search_entry_get_key_capture_widget(c_void* entry);
+}
+
+/* ============================================================================
+ * ===== GtkTextView/GtkTextBuffer 多行文本 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_text_view_new();
+    c_void* gtk_text_view_new_with_buffer(c_void* buffer);
+    void gtk_text_view_set_buffer(c_void* view, c_void* buffer);
+    c_void* gtk_text_view_get_buffer(c_void* view);
+    void gtk_text_view_set_wrap_mode(c_void* view, c_int wrap_mode);
+    c_int gtk_text_view_get_wrap_mode(c_void* view);
+    void gtk_text_view_set_editable(c_void* view, c_bool setting);
+    c_bool gtk_text_view_get_editable(c_void* view);
+    void gtk_text_view_set_cursor_visible(c_void* view, c_bool setting);
+    c_bool gtk_text_view_get_cursor_visible(c_void* view);
+    void gtk_text_view_set_justification(c_void* view, c_int justify);
+    c_int gtk_text_view_get_justification(c_void* view);
+    void gtk_text_view_set_left_margin(c_void* view, c_int margin);
+    c_int gtk_text_view_get_left_margin(c_void* view);
+    void gtk_text_view_set_right_margin(c_void* view, c_int margin);
+    c_int gtk_text_view_get_right_margin(c_void* view);
+    void gtk_text_view_set_top_margin(c_void* view, c_int margin);
+    c_int gtk_text_view_get_top_margin(c_void* view);
+    void gtk_text_view_set_bottom_margin(c_void* view, c_int margin);
+    c_int gtk_text_view_get_bottom_margin(c_void* view);
+    void gtk_text_view_set_pixels_above_lines(c_void* view, c_int pixels);
+    c_int gtk_text_view_get_pixels_above_lines(c_void* view);
+    void gtk_text_view_set_pixels_below_lines(c_void* view, c_int pixels);
+    c_int gtk_text_view_get_pixels_below_lines(c_void* view);
+    void gtk_text_view_set_pixels_inside_wrap(c_void* view, c_int pixels);
+    c_int gtk_text_view_get_pixels_inside_wrap(c_void* view);
+    void gtk_text_view_set_monospace(c_void* view, c_bool monospace);
+    c_bool gtk_text_view_get_monospace(c_void* view);
+    void gtk_text_view_set_border_window_size(c_void* view, c_int type, c_int size);
+    c_void* gtk_text_view_get_completion(c_void* view);
+}
+
+/* GtkTextBuffer */
+extern {
+    c_void* gtk_text_buffer_new(c_void* table);
+    void gtk_text_buffer_set_text(c_void* buffer, c_char* text, c_int len);
+    c_char* gtk_text_buffer_get_text(c_void* buffer, c_void* start, c_void* end, c_bool include_hidden_chars);
+    c_int gtk_text_buffer_get_char_count(c_void* buffer);
+    c_int gtk_text_buffer_get_line_count(c_void* buffer);
+    void gtk_text_buffer_insert(c_void* buffer, c_void* iter, c_char* text, c_int len);
+    void gtk_text_buffer_insert_at_cursor(c_void* buffer, c_char* text, c_int len);
+    void gtk_text_buffer_delete(c_void* buffer, c_void* start, c_void* end);
+    void gtk_text_buffer_get_start_iter(c_void* buffer, c_void* iter);
+    void gtk_text_buffer_get_end_iter(c_void* buffer, c_void* iter);
+    void gtk_text_buffer_get_iter_at_line_offset(c_void* buffer, c_void* iter, c_int line, c_int line_offset);
+    void gtk_text_buffer_get_iter_at_offset(c_void* buffer, c_void* iter, c_int char_offset);
+    void gtk_text_buffer_get_iter_at_line(c_void* buffer, c_void* iter, c_int line);
+    void gtk_text_buffer_get_selection_bounds(c_void* buffer, c_void* start, c_void* end);
+    void gtk_text_buffer_select_range(c_void* buffer, c_void* ins, c_void* bound);
+    void gtk_text_buffer_place_cursor(c_void* buffer, c_void* where);
+    c_void* gtk_text_buffer_get_insert(c_void* buffer);
+    c_void* gtk_text_buffer_get_selection_bound(c_void* buffer);
+    c_bool gtk_text_buffer_get_modified(c_void* buffer);
+    void gtk_text_buffer_set_modified(c_void* buffer, c_bool setting);
+    void gtk_text_buffer_begin_user_action(c_void* buffer);
+    void gtk_text_buffer_end_user_action(c_void* buffer);
+    void gtk_text_buffer_add_selection_clipboard(c_void* buffer, c_void* clipboard);
+    void gtk_text_buffer_remove_selection_clipboard(c_void* buffer, c_void* clipboard);
+    void gtk_text_buffer_paste_clipboard(c_void* buffer, c_void* clipboard);
+    void gtk_text_buffer_copy_clipboard(c_void* buffer, c_void* clipboard);
+    void gtk_text_buffer_cut_clipboard(c_void* buffer, c_void* clipboard);
+    void gtk_text_buffer_create_tag(c_void* buffer, c_char* tag_name, c_char* first_property_name, ...);
+    c_void* gtk_text_buffer_get_tag_table(c_void* buffer);
+}
+
+/* GtkTextIter */
+extern {
+    c_int gtk_text_iter_get_offset(c_void* iter);
+    c_int gtk_text_iter_get_line(c_void* iter);
+    c_int gtk_text_iter_get_line_offset(c_void* iter);
+    c_int gtk_text_iter_get_line_index(c_void* iter);
+    c_int gtk_text_iter_get_visible_line_offset(c_void* iter);
+    c_uint gtk_text_iter_get_char(c_void* iter);
+    c_bool gtk_text_iter_forward_char(c_void* iter);
+    c_bool gtk_text_iter_backward_char(c_void* iter);
+    c_bool gtk_text_iter_forward_line(c_void* iter);
+    c_bool gtk_text_iter_backward_line(c_void* iter);
+    c_bool gtk_text_iter_forward_word_end(c_void* iter);
+    c_bool gtk_text_iter_backward_word_start(c_void* iter);
+    c_bool gtk_text_iter_forward_visible_line(c_void* iter);
+    c_bool gtk_text_iter_backward_visible_line(c_void* iter);
+    c_bool gtk_text_iter_forward_to_end(c_void* iter);
+    c_bool gtk_text_iter_backward_to_start(c_void* iter);
+    c_bool gtk_text_iter_forward_to_line_end(c_void* iter);
+    c_bool gtk_text_iter_starts_line(c_void* iter);
+    c_bool gtk_text_iter_ends_line(c_void* iter);
+    c_bool gtk_text_iter_starts_word(c_void* iter);
+    c_bool gtk_text_iter_ends_word(c_void* iter);
+    c_bool gtk_text_iter_is_cursor_position(c_void* iter);
+    c_int gtk_text_iter_get_chars_in_line(c_void* iter);
+    c_bool gtk_text_iter_equal(c_void* lhs, c_void* rhs);
+    c_int gtk_text_iter_compare(c_void* lhs, c_void* rhs);
+    c_bool gtk_text_iter_in_range(c_void* iter, c_void* start, c_void* end);
+    void gtk_text_iter_assign(c_void* iter, c_void* other);
+}
+
+/* ============================================================================
+ * ===== GtkSpinButton 数字调节 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_spin_button_new_with_range(c_double min, c_double max, c_double step);
+    c_void* gtk_spin_button_new(c_void* adjustment, c_double climb_rate, c_uint digits);
+    void gtk_spin_button_set_value(c_void* button, c_double value);
+    c_double gtk_spin_button_get_value(c_void* button);
+    c_int gtk_spin_button_get_value_as_int(c_void* button);
+    void gtk_spin_button_set_range(c_void* button, c_double min, c_double max);
+    void gtk_spin_button_get_range(c_void* button, c_double* min, c_double* max);
+    void gtk_spin_button_set_increments(c_void* button, c_double step, c_double page);
+    void gtk_spin_button_get_increments(c_void* button, c_double* step, c_double* page);
+    void gtk_spin_button_set_digits(c_void* button, c_uint digits);
+    c_uint gtk_spin_button_get_digits(c_void* button);
+    void gtk_spin_button_spin(c_void* button, c_int direction, c_double increment);
+    void gtk_spin_button_set_wrap(c_void* button, c_bool wrap);
+    c_bool gtk_spin_button_get_wrap(c_void* button);
+    void gtk_spin_button_set_snap_to_ticks(c_void* button, c_bool snap);
+    c_bool gtk_spin_button_get_snap_to_ticks(c_void* button);
+    void gtk_spin_button_set_numeric(c_void* button, c_bool numeric);
+    c_bool gtk_spin_button_get_numeric(c_void* button);
+    void gtk_spin_button_update(c_void* button);
+}
+
+/* ============================================================================
+ * ===== GtkComboBoxText/GtkDropDown 下拉选择 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_combo_box_text_new();
+    void gtk_combo_box_text_append_text(c_void* combo, c_char* text);
+    void gtk_combo_box_text_prepend_text(c_void* combo, c_char* text);
+    void gtk_combo_box_text_insert_text(c_void* combo, c_int position, c_char* text);
+    void gtk_combo_box_text_remove_text(c_void* combo, c_int position);
+    c_char* gtk_combo_box_text_get_active_text(c_void* combo);
+    void gtk_combo_box_set_active(c_void* combo, c_int index);
+    c_int gtk_combo_box_get_active(c_void* combo);
+    void gtk_combo_box_set_active_iter(c_void* combo);
+    c_bool gtk_combo_box_get_active_iter(c_void* combo);
+
+    c_void* gtk_drop_down_new(c_void* model, c_void* expression);
+    void gtk_drop_down_set_selected(c_void* drop, c_uint selected);
+    c_uint gtk_drop_down_get_selected(c_void* drop);
+    c_void* gtk_drop_down_get_selected_item(c_void* drop);
+    void gtk_drop_down_set_show_arrow(c_void* drop, c_bool show_arrow);
+    c_bool gtk_drop_down_get_show_arrow(c_void* drop);
+    void gtk_drop_down_set_enable_search(c_void* drop, c_bool enable_search);
+    c_bool gtk_drop_down_get_enable_search(c_void* drop);
+}
+
+/* ============================================================================
+ * ===== GtkScale 滑块 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_scale_new(c_int orientation, c_void* adjustment);
+    c_void* gtk_scale_new_with_range(c_int orientation, c_double min, c_double max, c_double step);
+    void gtk_scale_set_digits(c_void* scale, c_int digits);
+    c_int gtk_scale_get_digits(c_void* scale);
+    void gtk_scale_set_draw_value(c_void* scale, c_bool draw_value);
+    c_bool gtk_scale_get_draw_value(c_void* scale);
+    void gtk_scale_set_has_origin(c_void* scale, c_bool has_origin);
+    c_bool gtk_scale_get_has_origin(c_void* scale);
+    void gtk_scale_set_value_pos(c_void* scale, c_int pos);
+    c_int gtk_scale_get_value_pos(c_void* scale);
+    void gtk_scale_add_mark(c_void* scale, c_double value, c_int position, c_char* markup);
+    void gtk_scale_clear_marks(c_void* scale);
+    c_double gtk_scale_get_value(c_void* scale);
+    void gtk_scale_set_value(c_void* scale, c_double value);
+}
+
+/* ============================================================================
+ * ===== GtkProgressBar 进度条 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_progress_bar_new();
+    void gtk_progress_bar_set_fraction(c_void* bar, c_double fraction);
+    c_double gtk_progress_bar_get_fraction(c_void* bar);
+    void gtk_progress_bar_set_text(c_void* bar, c_char* text);
+    c_char* gtk_progress_bar_get_text(c_void* bar);
+    void gtk_progress_bar_set_show_text(c_void* bar, c_bool show_text);
+    c_bool gtk_progress_bar_get_show_text(c_void* bar);
+    void gtk_progress_bar_pulse(c_void* bar);
+    void gtk_progress_bar_set_pulse_step(c_void* bar, c_double fraction);
+    c_double gtk_progress_bar_get_pulse_step(c_void* bar);
+    void gtk_progress_bar_set_inverted(c_void* bar, c_bool inverted);
+    c_bool gtk_progress_bar_get_inverted(c_void* bar);
+}
+
+/* ============================================================================
+ * ===== GtkLevelBar 级别指示条 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_level_bar_new();
+    c_void* gtk_level_bar_new_for_interval(c_double min_value, c_double max_value);
+    void gtk_level_bar_set_value(c_void* bar, c_double value);
+    c_double gtk_level_bar_get_value(c_void* bar);
+    void gtk_level_bar_set_min_value(c_void* bar, c_double min);
+    c_double gtk_level_bar_get_min_value(c_void* bar);
+    void gtk_level_bar_set_max_value(c_void* bar, c_double max);
+    c_double gtk_level_bar_get_max_value(c_void* bar);
+    void gtk_level_bar_set_mode(c_void* bar, c_int mode);
+    c_int gtk_level_bar_get_mode(c_void* bar);
+    void gtk_level_bar_set_offset_value(c_void* bar, c_char* name, c_double value);
+    c_bool gtk_level_bar_get_offset_value(c_void* bar, c_char* name, c_double* value);
+    void gtk_level_bar_add_offset_value(c_void* bar, c_char* name, c_double value);
+    void gtk_level_bar_remove_offset_value(c_void* bar, c_char* name);
+}
+
+/* ============================================================================
+ * ===== GtkSpinner 加载指示器 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_spinner_new();
+    void gtk_spinner_start(c_void* spinner);
+    void gtk_spinner_stop(c_void* spinner);
+    void gtk_spinner_set_spinning(c_void* spinner, c_bool spinning);
+    c_bool gtk_spinner_get_spinning(c_void* spinner);
+}
+
+/* ============================================================================
+ * ===== GtkImage/GtkPicture 图像显示 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_image_new();
+    c_void* gtk_image_new_from_file(c_char* filename);
+    c_void* gtk_image_new_from_icon_name(c_char* icon_name);
+    c_void* gtk_image_new_from_paintable(c_void* paintable);
+    c_void* gtk_image_new_from_resource(c_char* resource_path);
+    void gtk_image_set_from_file(c_void* image, c_char* filename);
+    void gtk_image_set_from_icon_name(c_void* image, c_char* icon_name);
+    void gtk_image_set_from_paintable(c_void* image, c_void* paintable);
+    void gtk_image_set_from_resource(c_void* image, c_char* resource_path);
+    void gtk_image_clear(c_void* image);
+    c_void* gtk_image_get_paintable(c_void* image);
+    c_void* gtk_image_get_icon_name(c_void* image);
+
+    c_void* gtk_picture_new();
+    c_void* gtk_picture_new_for_filename(c_char* filename);
+    c_void* gtk_picture_new_for_paintable(c_void* paintable);
+    void gtk_picture_set_filename(c_void* picture, c_char* filename);
+    void gtk_picture_set_paintable(c_void* picture, c_void* paintable);
+    c_void* gtk_picture_get_paintable(c_void* picture);
+    void gtk_picture_set_keep_aspect_ratio(c_void* picture, c_bool keep);
+    c_bool gtk_picture_get_keep_aspect_ratio(c_void* picture);
+    void gtk_picture_set_can_shrink(c_void* picture, c_bool can_shrink);
+    c_bool gtk_picture_get_can_shrink(c_void* picture);
+}
+
+/* ============================================================================
+ * ===== GtkSeparator 分隔线 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_separator_new(c_int orientation);
+}
+
+/* ============================================================================
+ * ===== GtkListBox 列表 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_list_box_new();
+    void gtk_list_box_prepend(c_void* box, c_void* child);
+    void gtk_list_box_append(c_void* box, c_void* child);
+    void gtk_list_box_remove(c_void* box, c_void* child);
+    void gtk_list_box_select_row(c_void* box, c_void* row);
+    c_void* gtk_list_box_get_selected_row(c_void* box);
+    void gtk_list_box_unselect_row(c_void* box, c_void* row);
+    void gtk_list_box_set_selection_mode(c_void* box, c_int mode);
+    c_int gtk_list_box_get_selection_mode(c_void* box);
+    void gtk_list_box_set_activate_on_single_click(c_void* box, c_bool single);
+    c_bool gtk_list_box_get_activate_on_single_click(c_void* box);
+    void gtk_list_box_bind_model(c_void* box, c_void* model, c_void* create_widget_func, c_void* user_data, c_void* user_data_free_func);
+    void gtk_list_box_set_show_separators(c_void* box, c_bool show_separators);
+    c_bool gtk_list_box_get_show_separators(c_void* box);
+    void gtk_list_box_drag_unhighlight_row(c_void* box);
+    void gtk_list_box_drag_highlight_row(c_void* box, c_void* row);
+    c_void* gtk_list_box_get_row_at_index(c_void* box, c_int index);
+    c_void* gtk_list_box_get_row_at_y(c_void* box, c_int y);
+}
+
+/* ============================================================================
+ * ===== GtkListBoxRow 列表行 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_list_box_row_new();
+    void gtk_list_box_row_set_child(c_void* row, c_void* child);
+    c_void* gtk_list_box_row_get_child(c_void* row);
+    void gtk_list_box_row_set_activatable(c_void* row, c_bool activatable);
+    c_bool gtk_list_box_row_get_activatable(c_void* row);
+    void gtk_list_box_row_set_selectable(c_void* row, c_bool selectable);
+    c_bool gtk_list_box_row_get_selectable(c_void* row);
+    c_int gtk_list_box_row_get_index(c_void* row);
+}
+
+/* ============================================================================
+ * ===== GtkFlowBox 流式布局 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_flow_box_new();
+    void gtk_flow_box_append(c_void* box, c_void* child);
+    void gtk_flow_box_prepend(c_void* box, c_void* child);
+    void gtk_flow_box_remove(c_void* box, c_void* child);
+    void gtk_flow_box_set_selection_mode(c_void* box, c_int mode);
+    c_int gtk_flow_box_get_selection_mode(c_void* box);
+    void gtk_flow_box_set_homogeneous(c_void* box, c_bool homogeneous);
+    c_bool gtk_flow_box_get_homogeneous(c_void* box);
+    void gtk_flow_box_set_max_children_per_line(c_void* box, c_uint n_children);
+    c_uint gtk_flow_box_get_max_children_per_line(c_void* box);
+    void gtk_flow_box_set_min_children_per_line(c_void* box, c_uint n_children);
+    c_uint gtk_flow_box_get_min_children_per_line(c_void* box);
+    void gtk_flow_box_set_row_spacing(c_void* box, c_uint spacing);
+    c_uint gtk_flow_box_get_row_spacing(c_void* box);
+    void gtk_flow_box_set_column_spacing(c_void* box, c_uint spacing);
+    c_uint gtk_flow_box_get_column_spacing(c_void* box);
+    void gtk_flow_box_bind_model(c_void* box, c_void* model, c_void* create_widget_func, c_void* user_data, c_void* user_data_free_func);
+    c_void* gtk_flow_box_get_child_at_index(c_void* box, c_int index);
+    c_void* gtk_flow_box_get_selected_children(c_void* box);
+    void gtk_flow_box_select_child(c_void* box, c_void* child);
+    void gtk_flow_box_unselect_child(c_void* box, c_void* child);
+}
+
+/* ============================================================================
+ * ===== GtkDialog 对话框 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_dialog_new();
+    c_void* gtk_dialog_new_with_buttons(c_char* title, c_void* parent, c_int flags, c_char* first_button_text, ...);
+    c_void* gtk_dialog_get_content_area(c_void* dialog);
+    c_void* gtk_dialog_get_header_bar(c_void* dialog);
+    void gtk_dialog_add_button(c_void* dialog, c_char* button_text, c_int response_id);
+    void gtk_dialog_add_buttons(c_void* dialog, c_char* first_button_text, ...);
+    void gtk_dialog_set_default_response(c_void* dialog, c_int response_id);
+    c_int gtk_dialog_run(c_void* dialog);
+    void gtk_dialog_response(c_void* dialog, c_int response_id);
+    c_void* gtk_dialog_get_widget_for_response(c_void* dialog, c_int response_id);
+    void gtk_dialog_set_response_sensitive(c_void* dialog, c_int response_id, c_bool sensitive);
+}
+
+/* ============================================================================
+ * ===== GtkMessageDialog 消息对话框 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_message_dialog_new(c_void* parent, c_int flags, c_int type, c_int buttons, c_char* message, ...);
+    c_void* gtk_message_dialog_new_with_markup(c_void* parent, c_int flags, c_int type, c_int buttons, c_char* message, ...);
+    void gtk_message_dialog_set_markup(c_void* dialog, c_char* markup);
+    void gtk_message_dialog_format_secondary_text(c_void* dialog, c_char* message, ...);
+    void gtk_message_dialog_format_secondary_markup(c_void* dialog, c_char* message, ...);
+    c_char* gtk_message_dialog_get_message_area(c_void* dialog);
+}
+
+/* ============================================================================
+ * ===== GtkAboutDialog 关于对话框 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_about_dialog_new();
+    void gtk_about_dialog_set_authors(c_void* dialog, c_void* authors);
+    c_void* gtk_about_dialog_get_authors(c_void* dialog);
+    void gtk_about_dialog_set_artists(c_void* dialog, c_void* artists);
+    void gtk_about_dialog_set_documenters(c_void* dialog, c_void* documenters);
+    void gtk_about_dialog_set_license(c_void* dialog, c_char* license);
+    c_char* gtk_about_dialog_get_license(c_void* dialog);
+    void gtk_about_dialog_set_license_type(c_void* dialog, c_int license_type);
+    c_int gtk_about_dialog_get_license_type(c_void* dialog);
+    void gtk_about_dialog_set_version(c_void* dialog, c_char* version);
+    c_char* gtk_about_dialog_get_version(c_void* dialog);
+    void gtk_about_dialog_set_program_name(c_void* dialog, c_char* name);
+    c_char* gtk_about_dialog_get_program_name(c_void* dialog);
+    void gtk_about_dialog_set_comments(c_void* dialog, c_char* comments);
+    c_char* gtk_about_dialog_get_comments(c_void* dialog);
+    void gtk_about_dialog_set_website(c_void* dialog, c_char* website);
+    c_char* gtk_about_dialog_get_website(c_void* dialog);
+    void gtk_about_dialog_set_website_label(c_void* dialog, c_char* website_label);
+    c_char* gtk_about_dialog_get_website_label(c_void* dialog);
+    void gtk_about_dialog_set_logo(c_void* dialog, c_void* logo);
+    c_void* gtk_about_dialog_get_logo(c_void* dialog);
+    void gtk_about_dialog_set_logo_icon_name(c_void* dialog, c_char* icon_name);
+    c_char* gtk_about_dialog_get_logo_icon_name(c_void* dialog);
+    void gtk_about_dialog_set_system_information(c_void* dialog, c_char* system_information);
+}
+
+/* ============================================================================
+ * ===== GtkFileChooserDialog 文件选择对话框 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_file_chooser_dialog_new(c_char* title, c_void* parent, c_int action, c_char* first_button_text, ...);
+    void gtk_file_chooser_set_current_folder(c_void* chooser, c_void* file);
+    c_void* gtk_file_chooser_get_current_folder(c_void* chooser);
+    c_char* gtk_file_chooser_get_filename(c_void* chooser);
+    c_bool gtk_file_chooser_set_filename(c_void* chooser, c_char* filename);
+    c_void* gtk_file_chooser_get_files(c_void* chooser);
+    c_bool gtk_file_chooser_set_current_name(c_void* chooser, c_char* name);
+    void gtk_file_chooser_set_select_multiple(c_void* chooser, c_bool select_multiple);
+    c_bool gtk_file_chooser_get_select_multiple(c_void* chooser);
+    void gtk_file_chooser_add_filter(c_void* chooser, c_void* filter);
+    void gtk_file_chooser_set_filter(c_void* chooser, c_void* filter);
+    c_void* gtk_file_chooser_get_filter(c_void* chooser);
+
+    c_void* gtk_file_filter_new();
+    c_void* gtk_file_filter_new_from_gvariant(c_void* variant);
+    void gtk_file_filter_set_name(c_void* filter, c_char* name);
+    c_char* gtk_file_filter_get_name(c_void* filter);
+    void gtk_file_filter_add_pattern(c_void* filter, c_char* pattern);
+    void gtk_file_filter_add_mime_type(c_void* filter, c_char* mime_type);
+}
+
+/* ============================================================================
+ * ===== GtkFontChooserDialog 字体选择对话框 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_font_chooser_dialog_new(c_char* title, c_void* parent);
+    c_char* gtk_font_chooser_get_font(c_void* chooser);
+    void gtk_font_chooser_set_font(c_void* chooser, c_char* fontname);
+    c_void* gtk_font_chooser_get_font_desc(c_void* chooser);
+    void gtk_font_chooser_set_font_desc(c_void* chooser, c_void* font_desc);
+    c_int gtk_font_chooser_get_font_size(c_void* chooser);
+    void gtk_font_chooser_set_preview_text(c_void* chooser, c_char* text);
+    c_char* gtk_font_chooser_get_preview_text(c_void* chooser);
+    void gtk_font_chooser_set_show_preview_entry(c_void* chooser, c_bool show);
+    c_bool gtk_font_chooser_get_show_preview_entry(c_void* chooser);
+    void gtk_font_chooser_set_level(c_void* chooser, c_int level);
+    c_int gtk_font_chooser_get_level(c_void* chooser);
+}
+
+/* ============================================================================
+ * ===== GtkColorChooserDialog 颜色选择对话框 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_color_chooser_dialog_new(c_char* title, c_void* parent);
+    void gtk_color_chooser_get_rgba(c_void* chooser, c_void* color);
+    void gtk_color_chooser_set_rgba(c_void* chooser, c_void* color);
+    void gtk_color_chooser_set_use_alpha(c_void* chooser, c_bool use_alpha);
+    c_bool gtk_color_chooser_get_use_alpha(c_void* chooser);
+    void gtk_color_chooser_add_palette(c_void* chooser, c_int orientation, c_int colors_per_line, c_int n_colors, c_void* colors);
+}
+
+/* ============================================================================
+ * ===== GtkInfoBar 信息栏 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_info_bar_new();
+    void gtk_info_bar_add_button(c_void* bar, c_char* button_text, c_int response_id);
+    void gtk_info_bar_add_child_widget(c_void* bar, c_void* widget);
+    void gtk_info_bar_set_message_type(c_void* bar, c_int message_type);
+    c_int gtk_info_bar_get_message_type(c_void* bar);
+    void gtk_info_bar_set_show_close_button(c_void* bar, c_bool show);
+    c_bool gtk_info_bar_get_show_close_button(c_void* bar);
+    c_void* gtk_info_bar_get_content_area(c_void* bar);
+    c_void* gtk_info_bar_get_action_area(c_void* bar);
+    void gtk_info_bar_set_default_response(c_void* bar, c_int response_id);
+    void gtk_info_bar_response(c_void* bar, c_int response_id);
+}
+
+/* ============================================================================
+ * ===== GtkPopover 弹出框 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_popover_new();
+    void gtk_popover_set_child(c_void* popover, c_void* child);
+    c_void* gtk_popover_get_child(c_void* popover);
+    void gtk_popover_popup(c_void* popover);
+    void gtk_popover_popdown(c_void* popover);
+    void gtk_popover_set_pointing_to(c_void* popover, c_void* rect);
+    c_bool gtk_popover_get_pointing_to(c_void* popover, c_void* rect);
+    void gtk_popover_set_position(c_void* popover, c_int position);
+    c_int gtk_popover_get_position(c_void* popover);
+    void gtk_popover_set_has_arrow(c_void* popover, c_bool has_arrow);
+    c_bool gtk_popover_get_has_arrow(c_void* popover);
+    void gtk_popover_set_autohide(c_void* popover, c_bool autohide);
+    c_bool gtk_popover_get_autohide(c_void* popover);
+    void gtk_popover_set_default_widget(c_void* popover, c_void* widget);
+}
+
+/* ============================================================================
+ * ===== GtkDrawingArea 绘图区域 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_drawing_area_new();
+    void gtk_drawing_area_set_draw_func(c_void* area, c_void* draw_func, c_void* user_data, c_void* destroy);
+    c_int gtk_drawing_area_get_content_width(c_void* area);
+    c_int gtk_drawing_area_get_content_height(c_void* area);
+    void gtk_drawing_area_set_content_width(c_void* area, c_int width);
+    void gtk_drawing_area_set_content_height(c_void* area, c_int height);
+}
+
+/* ============================================================================
+ * ===== GtkBuilder UI 构建器 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_builder_new();
+    c_void* gtk_builder_new_from_file(c_char* filename);
+    c_void* gtk_builder_new_from_string(c_char* str, int length);
+    c_bool gtk_builder_add_from_file(c_void* builder, c_char* filename, c_void** error);
+    c_bool gtk_builder_add_from_string(c_void* builder, c_char* buffer, int length, c_void** error);
+    c_void* gtk_builder_get_object(c_void* builder, c_char* name);
+    c_void* gtk_builder_get_objects(c_void* builder);
+    void gtk_builder_connect_signals(c_void* builder, c_void* user_data);
+    void gtk_builder_connect_signals_full(c_void* builder, c_void* func, c_void* user_data);
+    c_void* gtk_builder_get_current_object(c_void* builder);
+    void gtk_builder_set_current_object(c_void* builder, c_void* current_object);
+    c_void* gtk_builder_get_type_from_name(c_void* builder, c_char* type_name);
+    c_uint gtk_builder_add_objects_from_file(c_void* builder, c_char* filename, c_void* object_ids, c_void** error);
+    c_uint gtk_builder_add_objects_from_string(c_void* builder, c_char* buffer, int length, c_void* object_ids, c_void** error);
+    void gtk_builder_set_translation_domain(c_void* builder, c_char* domain);
+    c_char* gtk_builder_get_translation_domain(c_void* builder);
+    c_void* gtk_builder_get_scope(c_void* builder);
+    void gtk_builder_set_scope(c_void* builder, c_void* gscope);
+}
+
+/* ============================================================================
+ * ===== CSS 样式 (GtkCssProvider + GtkStyleContext) =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_css_provider_new();
+    c_bool gtk_css_provider_load_from_data(c_void* provider, c_char* data, int length);
+    c_bool gtk_css_provider_load_from_file(c_void* provider, c_void* file);
+    c_bool gtk_css_provider_load_from_resource(c_void* provider, c_char* resource_path);
+    void gtk_css_provider_load_from_string(c_void* provider, c_char* str);
+
+    void gtk_style_context_add_provider(c_void* context, c_void* provider, c_uint priority);
+    void gtk_style_context_remove_provider(c_void* context, c_void* provider);
+    void gtk_style_context_add_provider_for_display(c_void* display, c_void* provider, c_uint priority);
+    void gtk_style_context_remove_provider_for_display(c_void* display, c_void* provider);
+    void gtk_style_context_add_class(c_void* context, c_char* class_name);
+    void gtk_style_context_remove_class(c_void* context, c_char* class_name);
+    c_bool gtk_style_context_has_class(c_void* context, c_char* class_name);
+    c_void* gtk_style_context_get_classes(c_void* context);
+    void gtk_style_context_set_classes(c_void* context, c_void* classes);
+    void gtk_style_context_get_color(c_void* context, c_void* color);
+    void gtk_style_context_get_background_color(c_void* context, c_void* color);
+    void gtk_style_context_get_border_color(c_void* context, c_void* color);
+    void gtk_style_context_get_padding(c_void* context, c_void* padding);
+    void gtk_style_context_get_margin(c_void* context, c_void* margin);
+    void gtk_style_context_get(c_void* context, ...);
+}
+
+/* ============================================================================
+ * ===== GtkStringList 字符串列表 (用于 DropDown 等) =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_string_list_new(c_void* strings);
+    void gtk_string_list_append(c_void* list, c_char* str);
+    void gtk_string_list_remove(c_void* list, c_uint position);
+    c_char* gtk_string_list_get_string(c_void* list, c_uint position);
+    c_void* gtk_string_list_get_type();
+}
+
+/* ============================================================================
+ * ===== GtkEventController 事件控制器 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_event_controller_key_new();
+    void gtk_event_controller_key_set_im_context(c_void* controller, c_void* im_context);
+    c_void* gtk_event_controller_key_get_im_context(c_void* controller);
+
+    c_void* gtk_event_controller_focus_new();
+    c_void* gtk_event_controller_scroll_new(c_void* unit);
+    c_void* gtk_event_controller_motion_new();
+    c_void* gtk_event_controller_legacy_new();
+}
+
+/* ============================================================================
+ * ===== GtkGesture 手势 =====
+ * ============================================================================ */
+extern {
+    /* 点击手势 */
+    c_void* gtk_gesture_click_new();
+
+    /* 拖拽手势 */
+    c_void* gtk_gesture_drag_new();
+
+    /* 长按 */
+    c_void* gtk_gesture_long_press_new();
+
+    /* 缩放 */
+    c_void* gtk_gesture_zoom_new();
+
+    /* 旋转 */
+    c_void* gtk_gesture_rotate_new();
+
+    /* 滑动 */
+    c_void* gtk_gesture_swipe_new();
+
+    /* 平移 */
+    c_void* gtk_gesture_pan_new(c_int orientation);
+
+    /* 触笔 */
+    c_void* gtk_gesture_stylus_new();
+
+    /* 通用手势设置 */
+    void gtk_gesture_single_set_button(c_void* gesture, c_uint button);
+    c_uint gtk_gesture_single_get_button(c_void* gesture);
+    void gtk_gesture_single_set_exclusive(c_void* gesture, c_bool exclusive);
+    c_bool gtk_gesture_single_get_exclusive(c_void* gesture);
+    void gtk_gesture_single_set_touch_only(c_void* gesture, c_bool touch_only);
+    c_bool gtk_gesture_single_get_touch_only(c_void* gesture);
+    c_bool gtk_gesture_is_recognized(c_void* gesture);
+}
+
+/* ============================================================================
+ * ===== GtkAdjustment 调节对象 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_adjustment_new(c_double value, c_double lower, c_double upper, c_double step_increment, c_double page_increment, c_double page_size);
+    c_double gtk_adjustment_get_value(c_void* adjustment);
+    void gtk_adjustment_set_value(c_void* adjustment, c_double value);
+    c_double gtk_adjustment_get_lower(c_void* adjustment);
+    void gtk_adjustment_set_lower(c_void* adjustment, c_double lower);
+    c_double gtk_adjustment_get_upper(c_void* adjustment);
+    void gtk_adjustment_set_upper(c_void* adjustment, c_double upper);
+    c_double gtk_adjustment_get_step_increment(c_void* adjustment);
+    void gtk_adjustment_set_step_increment(c_void* adjustment, c_double step);
+    c_double gtk_adjustment_get_page_increment(c_void* adjustment);
+    void gtk_adjustment_set_page_increment(c_void* adjustment, c_double page);
+    c_double gtk_adjustment_get_page_size(c_void* adjustment);
+    void gtk_adjustment_set_page_size(c_void* adjustment, c_double page);
+    void gtk_adjustment_clamp_page(c_void* adjustment, c_double lower, c_double upper);
+}
+
+/* ============================================================================
+ * ===== GtkStatusbar 状态栏 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_statusbar_new();
+    c_uint gtk_statusbar_push(c_void* statusbar, c_uint context_id, c_char* text);
+    void gtk_statusbar_pop(c_void* statusbar, c_uint context_id);
+    void gtk_statusbar_remove(c_void* statusbar, c_uint context_id, c_uint message_id);
+    void gtk_statusbar_remove_all(c_void* statusbar, c_uint context_id);
+    c_uint gtk_statusbar_get_context_id(c_void* statusbar, c_char* context_description);
+}
+
+/* ============================================================================
+ * ===== GtkSearchBar 搜索栏 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_search_bar_new();
+    void gtk_search_bar_set_search_mode(c_void* bar, c_bool search_mode);
+    c_bool gtk_search_bar_get_search_mode(c_void* bar);
+    void gtk_search_bar_set_show_close_button(c_void* bar, c_bool visible);
+    c_bool gtk_search_bar_get_show_close_button(c_void* bar);
+    void gtk_search_bar_set_key_capture_widget(c_void* bar, c_void* widget);
+    c_void* gtk_search_bar_get_key_capture_widget(c_void* bar);
+    void gtk_search_bar_connect_entry(c_void* bar, c_void* entry);
+}
+
+/* ============================================================================
+ * ===== GtkWindowHandle 窗口句柄 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_window_handle_new();
+    void gtk_window_handle_set_child(c_void* handle, c_void* child);
+    c_void* gtk_window_handle_get_child(c_void* handle);
+}
+
+/* ============================================================================
+ * ===== GtkLockButton 锁按钮 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_lock_button_new(c_void* permission);
+    void gtk_lock_button_set_permission(c_void* button, c_void* permission);
+    c_void* gtk_lock_button_get_permission(c_void* button);
+}
+
+/* ============================================================================
+ * ===== GtkVideo 视频播放 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_video_new();
+    c_void* gtk_video_new_for_filename(c_char* filename);
+    c_void* gtk_video_new_for_media_stream(c_void* stream);
+    void gtk_video_set_filename(c_void* video, c_char* filename);
+    c_char* gtk_video_get_filename(c_void* video);
+    void gtk_video_set_autoplay(c_void* video, c_bool autoplay);
+    c_bool gtk_video_get_autoplay(c_void* video);
+    void gtk_video_set_loop(c_void* video, c_bool loop);
+    c_bool gtk_video_get_loop(c_void* video);
+    c_void* gtk_video_get_media_stream(c_void* video);
+}
+
+/* ============================================================================
+ * ===== GtkMediaFile 媒体文件 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_media_file_new();
+    c_void* gtk_media_file_new_for_filename(c_char* filename);
+    c_void* gtk_media_file_new_for_resource(c_char* resource_path);
+    void gtk_media_file_set_filename(c_void* media, c_char* filename);
+    c_char* gtk_media_file_get_filename(c_void* media);
+    void gtk_media_file_play(c_void* media);
+    void gtk_media_file_pause(c_void* media);
+    c_bool gtk_media_file_get_playing(c_void* media);
+    c_double gtk_media_file_get_timestamp(c_void* media);
+    c_double gtk_media_file_get_duration(c_void* media);
+    c_double gtk_media_file_get_progress(c_void* media);
+    void gtk_media_file_seek(c_void* media, c_double offset);
+}
+
+/* ============================================================================
+ * ===== GtkSnapshot 快照 (用于自定义渲染) =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_snapshot_new();
+    void gtk_snapshot_free(c_void* snapshot);
+    c_void* gtk_snapshot_to_node(c_void* snapshot);
+    c_void* gtk_snapshot_append_node(c_void* snapshot, c_void* node);
+    void gtk_snapshot_push_clip(c_void* snapshot, c_void* clip);
+    void gtk_snapshot_push_opacity(c_void* snapshot, c_double opacity);
+    void gtk_snapshot_push_repeat(c_void* snapshot, c_void* bounds, c_void* child_bounds);
+    void gtk_snapshot_push_transform(c_void* snapshot, c_void* transform);
+    void gtk_snapshot_push_color_matrix(c_void* snapshot, c_void* color_matrix, c_void* color_offset);
+    void gtk_snapshot_pop(c_void* snapshot);
+    void gtk_snapshot_save(c_void* snapshot);
+    void gtk_snapshot_restore(c_void* snapshot);
+    void gtk_snapshot_translate(c_void* snapshot, c_void* point);
+    void gtk_snapshot_rotate(c_void* snapshot, c_float angle);
+    void gtk_snapshot_scale(c_void* snapshot, c_float factor_x, c_float factor_y);
+    void gtk_snapshot_transform(c_void* snapshot, c_void* transform);
+    void gtk_snapshot_set_transform(c_void* snapshot, c_void* transform);
+    c_void* gtk_snapshot_get_cairo_context(c_void* snapshot);
+    void gtk_snapshot_append_cairo(c_void* snapshot, c_void* node);
+    void gtk_snapshot_append_color(c_void* snapshot, c_void* color, c_void* bounds);
+    void gtk_snapshot_append_texture(c_void* snapshot, c_void* texture, c_void* bounds);
+    void gtk_snapshot_append_linear_gradient(c_void* snapshot, c_void* bounds, c_void* start_point, c_void* end_point, c_void* stops, size_t n_stops);
+    void gtk_snapshot_append_radial_gradient(c_void* snapshot, c_void* bounds, c_void* center, c_float hradius, c_float vradius, c_float start, c_float end, c_void* stops, size_t n_stops);
+    void gtk_snapshot_append_conic_gradient(c_void* snapshot, c_void* bounds, c_void* center, c_float rotation, c_void* stops, size_t n_stops);
+    void gtk_snapshot_append_border(c_void* snapshot, c_void* outlines, c_void* border_width, c_void* border_colors);
+    void gtk_snapshot_append_inset_shadow(c_void* snapshot, c_void* outline, c_void* color, c_float dx, c_float dy, c_float spread, c_float blur_radius);
+    void gtk_snapshot_append_shadow(c_void* snapshot, c_void* shadows, c_int n_shadows);
+    void gtk_snapshot_append_blur(c_void* snapshot, c_void* child, c_double radius);
+    void gtk_snapshot_append_blend(c_void* snapshot, c_void* bottom, c_void* top, c_int blend_mode);
+    void gtk_snapshot_append_cross_fade(c_void* snapshot, c_void* start, c_void* end, c_double progress);
+    void gtk_snapshot_append_gl_content(c_void* snapshot, c_void* pass);
+}
+
+/* ============================================================================
+ * ===== GtkFlowBoxChild =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_flow_box_child_new();
+    void gtk_flow_box_child_set_child(c_void* child, c_void* widget);
+    c_void* gtk_flow_box_child_get_child(c_void* child);
+    c_int gtk_flow_box_child_get_index(c_void* child);
+    c_bool gtk_flow_box_child_is_selected(c_void* child);
+}
+
+/* ============================================================================
+ * ===== GtkAssistant 向导 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_assistant_new();
+    void gtk_assistant_append_page(c_void* assistant, c_void* page);
+    void gtk_assistant_prepend_page(c_void* assistant, c_void* page);
+    void gtk_assistant_insert_page(c_void* assistant, c_void* page, c_int position);
+    c_int gtk_assistant_get_current_page(c_void* assistant);
+    void gtk_assistant_set_current_page(c_void* assistant, c_int page_num);
+    c_int gtk_assistant_get_n_pages(c_void* assistant);
+    c_void* gtk_assistant_get_nth_page(c_void* assistant, c_int page_num);
+    void gtk_assistant_set_page_title(c_void* assistant, c_void* page, c_char* title);
+    c_char* gtk_assistant_get_page_title(c_void* assistant, c_void* page);
+    void gtk_assistant_set_page_type(c_void* assistant, c_void* page, c_int type);
+    c_int gtk_assistant_get_page_type(c_void* assistant, c_void* page);
+    void gtk_assistant_set_page_complete(c_void* assistant, c_void* page, c_bool complete);
+    c_bool gtk_assistant_get_page_complete(c_void* assistant, c_void* page);
+    c_bool gtk_assistant_commit(c_void* assistant);
+    void gtk_assistant_next_page(c_void* assistant);
+    void gtk_assistant_previous_page(c_void* assistant);
+}
+
+/* ============================================================================
+ * ===== GtkWidget 样式渲染 (已弃用但常用) =====
+ * ============================================================================ */
+extern {
+    void gtk_render_background(c_void* context, c_void* cr, c_double x, c_double y, c_double width, c_double height);
+    void gtk_render_frame(c_void* context, c_void* cr, c_double x, c_double y, c_double width, c_double height);
+    void gtk_render_focus(c_void* context, c_void* cr, c_double x, c_double y, c_double width, c_double height);
+    void gtk_render_layout(c_void* context, c_void* cr, c_double x, c_double y, c_void* layout);
+    void gtk_render_line(c_void* context, c_void* cr, c_double x0, c_double y0, c_double x1, c_double y1);
+    void gtk_render_handle(c_void* context, c_void* cr, c_double x, c_double y, c_double width, c_double height);
+    void gtk_render_activity(c_void* context, c_void* cr, c_double x, c_double y, c_double width, c_double height);
+    void gtk_render_icon(c_void* context, c_void* cr, c_void* pixbuf, c_double x, c_double y);
+    void gtk_render_insertion_cursor(c_void* context, c_void* cr, c_double x, c_double y, c_void* layout, c_int index, c_int direction);
+}
+
+/* ============================================================================
+ * ===== GtkFixed 固定布局 (不推荐，但有时需要) =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_fixed_new();
+    void gtk_fixed_put(c_void* fixed, c_void* widget, c_int x, c_int y);
+    void gtk_fixed_remove(c_void* fixed, c_void* widget);
+    void gtk_fixed_set_child(c_void* fixed, c_void* widget, c_int x, c_int y);
+    void gtk_fixed_move(c_void* fixed, c_void* widget, c_int x, c_int y);
+    c_bool gtk_fixed_get_child_position(c_void* fixed, c_void* widget, c_int* x, c_int* y);
+}
+
+/* ============================================================================
+ * ===== GtkGLArea OpenGL 渲染区域 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_gl_area_new();
+    void gtk_gl_area_make_current(c_void* area);
+    void gtk_gl_area_queue_render(c_void* area);
+    void gtk_gl_area_set_required_version(c_void* area, c_int major, c_int minor);
+    void gtk_gl_area_get_required_version(c_void* area, c_int* major, c_int* minor);
+    c_bool gtk_gl_area_get_auto_render(c_void* area);
+    void gtk_gl_area_set_auto_render(c_void* area, c_bool auto_render);
+    c_bool gtk_gl_area_get_has_alpha(c_void* area);
+    void gtk_gl_area_set_has_alpha(c_void* area, c_bool has_alpha);
+    c_void* gtk_gl_area_get_context(c_void* area);
+    c_void* gtk_gl_area_get_error(c_void* area);
+}
+
+/* ============================================================================
+ * ===== GtkLabel 文本标记 (Pango 相关) =====
+ * ============================================================================ */
+extern {
+    void gtk_label_attributes_changed(c_void* label);
+
+    /* GtkLabel: 获取布局 */
+    c_void* gtk_label_get_layout(c_void* label);
+    void gtk_label_get_layout_offsets(c_void* label, c_int* x, c_int* y);
+}
+
+/* ============================================================================
+ * ===== GtkWidget 工具函数 =====
+ * ============================================================================ */
+extern {
+    c_void* gtk_widget_get_settings(c_void* widget);
+    c_bool gtk_widget_is_drawable(c_void* widget);
+    void gtk_widget_activate(c_void* widget);
+    c_bool gtk_widget_child_focus(c_void* widget, c_int direction);
+    c_bool gtk_widget_keynav_failed(c_void* widget, c_int direction);
+    c_void* gtk_widget_get_frame_clock(c_void* widget);
+    void gtk_widget_add_tick_callback(c_void* widget, c_void* callback, c_void* user_data, c_void* notify);
+}

@@ -1,0 +1,366 @@
+/**
+ * GDK.cay - GDK 底层窗口系统 FFI 声明 (GTK4)
+ *
+ * GDK 是 GTK 的底层抽象层，提供窗口管理、显示、
+ * 输入事件、剪贴板、光标等功能。
+ *
+ * 注意: GTK4 中 GdkWindow 已重命名为 GdkSurface。
+ *
+ * 版本: 1.0
+ * 依赖: GLib.cay, GObject.cay
+ *
+ * 使用方式:
+ *   通常不需要直接调用 GDK 函数，GTK 已封装了大多数功能。
+ *   但在需要底层控制（如光标形状、剪贴板、显示器信息）时使用。
+ */
+
+/* ============================================================================
+ * GDK 显示管理
+ * ============================================================================ */
+extern {
+    c_void* gdk_display_get_default();
+    c_void* gdk_display_open(c_char* display_name);
+    c_char* gdk_display_get_name(c_void* display);
+    void gdk_display_sync(c_void* display);
+    void gdk_display_flush(c_void* display);
+    void gdk_display_close(c_void* display);
+    c_bool gdk_display_is_closed(c_void* display);
+    c_void* gdk_display_get_default_seat(c_void* display);
+    c_void* gdk_display_get_monitors(c_void* display);
+    c_void* gdk_display_get_clipboard(c_void* display);
+    c_bool gdk_display_put_event(c_void* display, c_void* event);
+    c_void* gdk_display_get_app_launch_context(c_void* display);
+    void gdk_display_notify_startup_complete(c_void* display, c_char* startup_id);
+}
+
+/* ============================================================================
+ * GDK 显示器/监视器
+ * ============================================================================ */
+extern {
+    c_void* gdk_monitor_get_manufacturer(c_void* monitor);
+    c_void* gdk_monitor_get_model(c_void* monitor);
+    void gdk_monitor_get_geometry(c_void* monitor, c_void* geometry);
+    c_int gdk_monitor_get_width_mm(c_void* monitor);
+    c_int gdk_monitor_get_height_mm(c_void* monitor);
+    c_int gdk_monitor_get_refresh_rate(c_void* monitor);
+    c_int gdk_monitor_get_scale_factor(c_void* monitor);
+    c_void* gdk_monitor_get_display(c_void* monitor);
+    c_void* gdk_monitor_get_connector(c_void* monitor);
+}
+
+/* ============================================================================
+ * GDK 表面 (Surface - GTK4 取代 GdkWindow)
+ * ============================================================================ */
+extern {
+    c_int gdk_surface_get_width(c_void* surface);
+    c_int gdk_surface_get_height(c_void* surface);
+    void gdk_surface_set_cursor(c_void* surface, c_void* cursor);
+    void gdk_surface_get_device_position(c_void* surface, c_void* device, c_double* x, c_double* y, c_void** mask);
+    c_void* gdk_surface_get_display(c_void* surface);
+    void gdk_surface_destroy(c_void* surface);
+    c_bool gdk_surface_is_destroyed(c_void* surface);
+    c_void* gdk_surface_create_similar_surface(c_void* surface, c_int content, c_int width, c_int height);
+}
+
+/* ============================================================================
+ * GDK 光标管理
+ * ============================================================================ */
+extern {
+    c_void* gdk_cursor_new_from_name(c_char* name);
+    c_void* gdk_cursor_new_from_texture(c_void* texture, c_int hotspot_x, c_int hotspot_y);
+    void gdk_cursor_free(c_void* cursor);
+}
+
+/* ============================================================================
+ * GDK 纹理 (Texture)
+ * ============================================================================ */
+extern {
+    c_void* gdk_texture_new_from_filename(c_char* path);
+    c_void* gdk_texture_new_from_resource(c_char* resource_path);
+    c_void* gdk_texture_new_from_pixbuf(c_void* pixbuf);
+    c_int gdk_texture_get_width(c_void* texture);
+    c_int gdk_texture_get_height(c_void* texture);
+}
+
+/* ============================================================================
+ * GDK Pixbuf (图像缓存)
+ * ============================================================================ */
+extern {
+    c_void* gdk_pixbuf_new_from_file(c_char* filename, c_void** error);
+    c_void* gdk_pixbuf_new_from_file_at_size(c_char* filename, c_int width, c_int height, c_void** error);
+    c_void* gdk_pixbuf_new_from_file_at_scale(c_char* filename, c_int width, c_int height, c_bool preserve_aspect_ratio, c_void** error);
+    c_void* gdk_pixbuf_new_from_data(c_uchar* data, c_int colorspace, c_bool has_alpha, c_int bits_per_sample, c_int width, c_int height, c_int rowstride);
+    c_void* gdk_pixbuf_new_from_inline(c_int data_length, c_uchar* data, c_bool copy_pixels, c_void** error);
+    c_void* gdk_pixbuf_new(c_int colorspace, c_bool has_alpha, c_int bits_per_sample, c_int width, c_int height);
+    c_void* gdk_pixbuf_copy(c_void* pixbuf);
+    void gdk_pixbuf_free(c_void* pixbuf);
+
+    /* Pixbuf 信息 */
+    c_int gdk_pixbuf_get_width(c_void* pixbuf);
+    c_int gdk_pixbuf_get_height(c_void* pixbuf);
+    c_int gdk_pixbuf_get_n_channels(c_void* pixbuf);
+    c_int gdk_pixbuf_get_rowstride(c_void* pixbuf);
+    c_uchar* gdk_pixbuf_get_pixels(c_void* pixbuf);
+    c_int gdk_pixbuf_get_colorspace(c_void* pixbuf);
+    c_int gdk_pixbuf_get_has_alpha(c_void* pixbuf);
+    c_int gdk_pixbuf_get_bits_per_sample(c_void* pixbuf);
+
+    /* Pixbuf 操作 */
+    c_void* gdk_pixbuf_scale_simple(c_void* src, c_int dest_width, c_int dest_height, c_int interp_type);
+    c_void* gdk_pixbuf_composite(c_void* src, c_void* dest, c_int dest_x, c_int dest_y, c_int dest_width, c_int dest_height, c_double offset_x, c_double offset_y, c_double scale_x, c_double scale_y, c_int interp_type, c_int overall_alpha);
+    c_void* gdk_pixbuf_flip(c_void* src, c_bool horizontal);
+    c_void* gdk_pixbuf_rotate_simple(c_void* src, c_int angle);
+    c_void* gdk_pixbuf_saturate_and_pixelate(c_void* src, c_double saturation, c_bool pixelate);
+    c_bool gdk_pixbuf_save(c_void* pixbuf, c_char* filename, c_char* type, c_void** error, ...);
+    c_bool gdk_pixbuf_save_to_buffer(c_void* pixbuf, c_void** buffer, size_t* buffer_size, c_char* type, c_void** error, ...);
+    c_bool gdk_pixbuf_save_to_bufferv(c_void* pixbuf, c_void** buffer, size_t* buffer_size, c_char* type, c_char** option_keys, c_char** option_values, c_void** error);
+}
+
+/* ============================================================================
+ * GDK RGBA 颜色
+ * ============================================================================ */
+extern {
+    c_void* gdk_rgba_alloc();
+    c_bool gdk_rgba_parse(c_void* rgba, c_char* spec);
+    c_char* gdk_rgba_to_string(c_void* rgba);
+    c_void* gdk_rgba_copy(c_void* rgba);
+    void gdk_rgba_free(c_void* rgba);
+    c_bool gdk_rgba_equal(c_void* rgba1, c_void* rgba2);
+}
+
+/* ============================================================================
+ * GDK 输入设备 (Seat/Device)
+ * ============================================================================ */
+extern {
+    c_void* gdk_seat_get_pointer(c_void* seat);
+    c_void* gdk_seat_get_keyboard(c_void* seat);
+    c_void* gdk_seat_get_display(c_void* seat);
+    c_void* gdk_seat_get_devices(c_void* seat);
+    c_uint gdk_device_get_timestamp(c_void* device);
+    c_void* gdk_device_get_display(c_void* device);
+    c_char* gdk_device_get_name(c_void* device);
+}
+
+/* ============================================================================
+ * GDK 剪贴板
+ * ============================================================================ */
+extern {
+    c_void* gdk_clipboard_get_content(c_void* clipboard);
+    void gdk_clipboard_set_content(c_void* clipboard, c_void* provider);
+    void gdk_clipboard_set_text(c_void* clipboard, c_char* text);
+    void gdk_clipboard_set_value(c_void* clipboard, c_void* value);
+    void gdk_clipboard_store(c_void* clipboard);
+    c_bool gdk_content_provider_get_value(c_void* provider, c_void* value, c_void** error);
+    c_void* gdk_content_provider_new(c_void* value);
+}
+
+/* ============================================================================
+ * GDK 按键值
+ * ============================================================================ */
+extern {
+    c_char* gdk_keyval_name(c_uint keyval);
+    c_uint gdk_keyval_from_name(c_char* keyval_name);
+    c_uint gdk_keyval_to_unicode(c_uint keyval);
+    c_uint gdk_unicode_to_keyval(c_uint wc);
+    c_bool gdk_keyval_is_upper(c_uint keyval);
+    c_bool gdk_keyval_is_lower(c_uint keyval);
+    c_uint gdk_keyval_to_upper(c_uint keyval);
+    c_uint gdk_keyval_to_lower(c_uint keyval);
+}
+
+/* ============================================================================
+ * GDK Cairo 辅助
+ * ============================================================================ */
+extern {
+    void gdk_cairo_set_source_rgba(c_void* cr, c_void* rgba);
+    void gdk_cairo_set_source_pixbuf(c_void* cr, c_void* pixbuf, c_double pixbuf_x, c_double pixbuf_y);
+    void gdk_cairo_rectangle(c_void* cr, c_void* rectangle);
+    c_void* gdk_cairo_region(c_void* cr, c_void* region);
+    c_void* gdk_pango_layout_get_clip_region(c_void* layout, c_int x_origin, c_int y_origin, c_int* index_ranges, c_int n_ranges);
+}
+
+/* ============================================================================
+ * GDK 事件
+ * ============================================================================ */
+extern {
+    c_int gdk_events_pending();
+    c_void* gdk_event_new(c_int type);
+    c_void* gdk_event_get_event_type(c_void* event);
+    c_void* gdk_event_get_surface(c_void* event);
+    c_void* gdk_event_get_seat(c_void* event);
+    void gdk_event_free(c_void* event);
+}
+
+/* ============================================================================
+ * GDK 常量定义
+ * ============================================================================ */
+
+/* GDK 鼠标按键 */
+public class GdkButton {
+    public static c_int GDK_BUTTON_PRIMARY   = 1;
+    public static c_int GDK_BUTTON_MIDDLE    = 2;
+    public static c_int GDK_BUTTON_SECONDARY = 3;
+}
+
+/* GDK 修饰键掩码 */
+public class GdkModifierType {
+    public static c_int GDK_SHIFT_MASK    = 1 << 0;
+    public static c_int GDK_LOCK_MASK     = 1 << 1;
+    public static c_int GDK_CONTROL_MASK  = 1 << 2;
+    public static c_int GDK_MOD1_MASK     = 1 << 3;
+    public static c_int GDK_MOD2_MASK     = 1 << 4;
+    public static c_int GDK_MOD3_MASK     = 1 << 5;
+    public static c_int GDK_MOD4_MASK     = 1 << 6;
+    public static c_int GDK_MOD5_MASK     = 1 << 7;
+    public static c_int GDK_BUTTON1_MASK  = 1 << 8;
+    public static c_int GDK_BUTTON2_MASK  = 1 << 9;
+    public static c_int GDK_BUTTON3_MASK  = 1 << 10;
+    public static c_int GDK_BUTTON4_MASK  = 1 << 11;
+    public static c_int GDK_BUTTON5_MASK  = 1 << 12;
+    public static c_int GDK_SUPER_MASK    = 1 << 26;
+    public static c_int GDK_HYPER_MASK    = 1 << 27;
+    public static c_int GDK_META_MASK     = 1 << 28;
+}
+
+/* GDK 常用按键值 */
+public class GdkKeyvals {
+    /* 字母 */
+    public static c_uint GDK_KEY_A = 0x41;
+    public static c_uint GDK_KEY_B = 0x42;
+    public static c_uint GDK_KEY_C = 0x43;
+    public static c_uint GDK_KEY_D = 0x44;
+    public static c_uint GDK_KEY_E = 0x45;
+    public static c_uint GDK_KEY_F = 0x46;
+    public static c_uint GDK_KEY_G = 0x47;
+    public static c_uint GDK_KEY_H = 0x48;
+    public static c_uint GDK_KEY_I = 0x49;
+    public static c_uint GDK_KEY_J = 0x4A;
+    public static c_uint GDK_KEY_K = 0x4B;
+    public static c_uint GDK_KEY_L = 0x4C;
+    public static c_uint GDK_KEY_M = 0x4D;
+    public static c_uint GDK_KEY_N = 0x4E;
+    public static c_uint GDK_KEY_O = 0x4F;
+    public static c_uint GDK_KEY_P = 0x50;
+    public static c_uint GDK_KEY_Q = 0x51;
+    public static c_uint GDK_KEY_R = 0x52;
+    public static c_uint GDK_KEY_S = 0x53;
+    public static c_uint GDK_KEY_T = 0x54;
+    public static c_uint GDK_KEY_U = 0x55;
+    public static c_uint GDK_KEY_V = 0x56;
+    public static c_uint GDK_KEY_W = 0x57;
+    public static c_uint GDK_KEY_X = 0x58;
+    public static c_uint GDK_KEY_Y = 0x59;
+    public static c_uint GDK_KEY_Z = 0x5A;
+
+    /* 数字 */
+    public static c_uint GDK_KEY_0 = 0x30;
+    public static c_uint GDK_KEY_1 = 0x31;
+    public static c_uint GDK_KEY_2 = 0x32;
+    public static c_uint GDK_KEY_3 = 0x33;
+    public static c_uint GDK_KEY_4 = 0x34;
+    public static c_uint GDK_KEY_5 = 0x35;
+    public static c_uint GDK_KEY_6 = 0x36;
+    public static c_uint GDK_KEY_7 = 0x37;
+    public static c_uint GDK_KEY_8 = 0x38;
+    public static c_uint GDK_KEY_9 = 0x39;
+
+    /* 功能键 */
+    public static c_uint GDK_KEY_F1    = 0xFFBE;
+    public static c_uint GDK_KEY_F2    = 0xFFBF;
+    public static c_uint GDK_KEY_F3    = 0xFFC0;
+    public static c_uint GDK_KEY_F4    = 0xFFC1;
+    public static c_uint GDK_KEY_F5    = 0xFFC2;
+    public static c_uint GDK_KEY_F6    = 0xFFC3;
+    public static c_uint GDK_KEY_F7    = 0xFFC4;
+    public static c_uint GDK_KEY_F8    = 0xFFC5;
+    public static c_uint GDK_KEY_F9    = 0xFFC6;
+    public static c_uint GDK_KEY_F10   = 0xFFC7;
+    public static c_uint GDK_KEY_F11   = 0xFFC8;
+    public static c_uint GDK_KEY_F12   = 0xFFC9;
+
+    /* 方向键 */
+    public static c_uint GDK_KEY_Up      = 0xFF52;
+    public static c_uint GDK_KEY_Down    = 0xFF54;
+    public static c_uint GDK_KEY_Left    = 0xFF51;
+    public static c_uint GDK_KEY_Right   = 0xFF53;
+
+    /* 控制键 */
+    public static c_uint GDK_KEY_Return     = 0xFF0D;
+    public static c_uint GDK_KEY_Escape     = 0xFF1B;
+    public static c_uint GDK_KEY_BackSpace  = 0xFF08;
+    public static c_uint GDK_KEY_Tab        = 0xFF09;
+    public static c_uint GDK_KEY_Shift_L    = 0xFFE1;
+    public static c_uint GDK_KEY_Shift_R    = 0xFFE2;
+    public static c_uint GDK_KEY_Control_L  = 0xFFE3;
+    public static c_uint GDK_KEY_Control_R  = 0xFFE4;
+    public static c_uint GDK_KEY_Alt_L      = 0xFFE9;
+    public static c_uint GDK_KEY_Alt_R      = 0xFFEA;
+    public static c_uint GDK_KEY_Super_L    = 0xFFEB;
+    public static c_uint GDK_KEY_Super_R    = 0xFFEC;
+    public static c_uint GDK_KEY_Space      = 0x020;
+    public static c_uint GDK_KEY_Delete     = 0xFFFF;
+    public static c_uint GDK_KEY_Home       = 0xFF50;
+    public static c_uint GDK_KEY_End        = 0xFF57;
+    public static c_uint GDK_KEY_Page_Up    = 0xFF55;
+    public static c_uint GDK_KEY_Page_Down  = 0xFF56;
+    public static c_uint GDK_KEY_Insert     = 0xFF63;
+    public static c_uint GDK_KEY_Menu       = 0xFF67;
+    public static c_uint GDK_KEY_Pause      = 0xFF13;
+    public static c_uint GDK_KEY_Print      = 0xFF61;
+
+    /* 符号 */
+    public static c_uint GDK_KEY_period     = 0x02E;
+    public static c_uint GDK_KEY_comma      = 0x02C;
+    public static c_uint GDK_KEY_minus      = 0x02D;
+    public static c_uint GDK_KEY_plus       = 0x02B;
+    public static c_uint GDK_KEY_slash      = 0x02F;
+    public static c_uint GDK_KEY_asterisk   = 0x02A;
+    public static c_uint GDK_KEY_semicolon  = 0x03B;
+    public static c_uint GDK_KEY_quoteleft  = 0x060;
+}
+
+/* GDK 光标名称 */
+public class GdkCursorNames {
+    public static c_char* GDK_DEFAULT       = "default";
+    public static c_char* GDK_HELP          = "help";
+    public static c_char* GDK_POINTER       = "pointer";
+    public static c_char* GDK_CONTEXT_MENU  = "context-menu";
+    public static c_char* GDK_PROGRESS      = "progress";
+    public static c_char* GDK_WAIT          = "wait";
+    public static c_char* GDK_CELL          = "cell";
+    public static c_char* GDK_CROSSHAIR     = "crosshair";
+    public static c_char* GDK_TEXT          = "text";
+    public static c_char* GDK_VERTICAL_TEXT = "vertical-text";
+    public static c_char* GDK_ALIAS         = "alias";
+    public static c_char* GDK_COPY          = "copy";
+    public static c_char* GDK_MOVE          = "move";
+    public static c_char* GDK_NO_DROP       = "no-drop";
+    public static c_char* GDK_NOT_ALLOWED   = "not-allowed";
+    public static c_char* GDK_GRAB          = "grab";
+    public static c_char* GDK_GRABBING      = "grabbing";
+    public static c_char* GDK_ALL_SCROLL    = "all-scroll";
+    public static c_char* GDK_COL_RESIZE    = "col-resize";
+    public static c_char* GDK_ROW_RESIZE    = "row-resize";
+    public static c_char* GDK_N_RESIZE      = "n-resize";
+    public static c_char* GDK_E_RESIZE      = "e-resize";
+    public static c_char* GDK_S_RESIZE      = "s-resize";
+    public static c_char* GDK_W_RESIZE      = "w-resize";
+    public static c_char* GDK_NE_RESIZE     = "ne-resize";
+    public static c_char* GDK_NW_RESIZE     = "nw-resize";
+    public static c_char* GDK_SE_RESIZE     = "se-resize";
+    public static c_char* GDK_SW_RESIZE     = "sw-resize";
+    public static c_char* GDK_EW_RESIZE     = "ew-resize";
+    public static c_char* GDK_NS_RESIZE     = "ns-resize";
+    public static c_char* GDK_NESW_RESIZE   = "nesw-resize";
+    public static c_char* GDK_NWSE_RESIZE   = "nwse-resize";
+    public static c_char* GDK_ZOOM_IN       = "zoom-in";
+    public static c_char* GDK_ZOOM_OUT      = "zoom-out";
+}
+
+/* GDK Pixbuf 插值类型 */
+public class GdkInterpType {
+    public static c_int GDK_INTERP_NEAREST   = 0;
+    public static c_int GDK_INTERP_TILES     = 1;
+    public static c_int GDK_INTERP_BILINEAR  = 2;
+    public static c_int GDK_INTERP_HYPER     = 3;
+}

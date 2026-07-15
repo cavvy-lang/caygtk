@@ -1,0 +1,364 @@
+/**
+ * Cairo.cay - Cairo 2D 图形库 FFI 声明
+ *
+ * Cairo 是一个支持多个输出端的 2D 图形库，
+ * 提供路径、变换、渐变、文本渲染等功能。
+ *
+ * 版本: 1.0
+ * 依赖: 无
+ *
+ * 使用方式:
+ *   在 Cavvy 源码中直接引用此文件即可使用 Cairo 函数。
+ *   通常结合 GTK 的 GtkDrawingArea 一起使用。
+ */
+
+/* ============================================================================
+ * Cairo 上下文管理
+ * ============================================================================ */
+extern {
+    c_void* cairo_create(c_void* target);
+    void cairo_destroy(c_void* cr);
+    void cairo_save(c_void* cr);
+    void cairo_restore(c_void* cr);
+    c_int cairo_status(c_void* cr);
+    c_char* cairo_status_to_string(c_int status);
+}
+
+/* ============================================================================
+ * Cairo 源颜色设置
+ * ============================================================================ */
+extern {
+    void cairo_set_source_rgb(c_void* cr, c_double red, c_double green, c_double blue);
+    void cairo_set_source_rgba(c_void* cr, c_double red, c_double green, c_double blue, c_double alpha);
+    void cairo_set_source(c_void* cr, c_void* source);
+    void cairo_set_source_surface(c_void* cr, c_void* surface, c_double x, c_double y);
+    c_void* cairo_get_source(c_void* cr);
+}
+
+/* ============================================================================
+ * Cairo 线宽/线段样式
+ * ============================================================================ */
+extern {
+    void cairo_set_line_width(c_void* cr, c_double width);
+    c_double cairo_get_line_width(c_void* cr);
+    void cairo_set_line_cap(c_void* cr, c_int line_cap);
+    c_int cairo_get_line_cap(c_void* cr);
+    void cairo_set_line_join(c_void* cr, c_int line_join);
+    c_int cairo_get_line_join(c_void* cr);
+    void cairo_set_miter_limit(c_void* cr, c_double limit);
+    c_double cairo_get_miter_limit(c_void* cr);
+    void cairo_set_dash(c_void* cr, c_double* dashes, c_int num_dashes, c_double offset);
+    void cairo_get_dash(c_void* cr, c_double* dashes, c_int* num_dashes, c_double* offset);
+}
+
+/* ============================================================================
+ * Cairo 路径构建
+ * ============================================================================ */
+extern {
+    void cairo_move_to(c_void* cr, c_double x, c_double y);
+    void cairo_line_to(c_void* cr, c_double x, c_double y);
+    void cairo_rectangle(c_void* cr, c_double x, c_double y, c_double width, c_double height);
+    void cairo_arc(c_void* cr, c_double xc, c_double yc, c_double radius, c_double angle1, c_double angle2);
+    void cairo_arc_negative(c_void* cr, c_double xc, c_double yc, c_double radius, c_double angle1, c_double angle2);
+    void cairo_curve_to(c_void* cr, c_double x1, c_double y1, c_double x2, c_double y2, c_double x3, c_double y3);
+    void cairo_rel_move_to(c_void* cr, c_double dx, c_double dy);
+    void cairo_rel_line_to(c_void* cr, c_double dx, c_double dy);
+    void cairo_rel_curve_to(c_void* cr, c_double dx1, c_double dy1, c_double dx2, c_double dy2, c_double dx3, c_double dy3);
+    void cairo_close_path(c_void* cr);
+    void cairo_new_path(c_void* cr);
+    void cairo_new_sub_path(c_void* cr);
+    c_bool cairo_has_current_point(c_void* cr);
+    void cairo_get_current_point(c_void* cr, c_double* x, c_double* y);
+    void cairo_path_extents(c_void* cr, c_double* x1, c_double* y1, c_double* x2, c_double* y2);
+}
+
+/* ============================================================================
+ * Cairo 描边/填充
+ * ============================================================================ */
+extern {
+    void cairo_stroke(c_void* cr);
+    void cairo_stroke_preserve(c_void* cr);
+    void cairo_fill(c_void* cr);
+    void cairo_fill_preserve(c_void* cr);
+    void cairo_paint(c_void* cr);
+    void cairo_paint_with_alpha(c_void* cr, c_double alpha);
+    void cairo_clip(c_void* cr);
+    void cairo_clip_preserve(c_void* cr);
+    void cairo_clip_extents(c_void* cr, c_double* x1, c_double* y1, c_double* x2, c_double* y2);
+    void cairo_in_clip(c_void* cr, c_double x, c_double y);
+    void cairo_reset_clip(c_void* cr);
+    c_bool cairo_in_stroke(c_void* cr, c_double x, c_double y);
+    c_bool cairo_in_fill(c_void* cr, c_double x, c_double y);
+    void cairo_stroke_extents(c_void* cr, c_double* x1, c_double* y1, c_double* x2, c_double* y2);
+    void cairo_fill_extents(c_void* cr, c_double* x1, c_double* y1, c_double* x2, c_double* y2);
+}
+
+/* ============================================================================
+ * Cairo 变换
+ * ============================================================================ */
+extern {
+    void cairo_translate(c_void* cr, c_double tx, c_double ty);
+    void cairo_scale(c_void* cr, c_double sx, c_double sy);
+    void cairo_rotate(c_void* cr, c_double angle);
+    void cairo_transform(c_void* cr, c_void* matrix);
+    void cairo_set_matrix(c_void* cr, c_void* matrix);
+    void cairo_get_matrix(c_void* cr, c_void* matrix);
+    void cairo_identity_matrix(c_void* cr);
+    void cairo_user_to_device(c_void* cr, c_double* x, c_double* y);
+    void cairo_user_to_device_distance(c_void* cr, c_double* dx, c_double* dy);
+    void cairo_device_to_user(c_void* cr, c_double* x, c_double* y);
+    void cairo_device_to_user_distance(c_void* cr, c_double* dx, c_double* dy);
+}
+
+/* ============================================================================
+ * Cairo 矩阵
+ * ============================================================================ */
+extern {
+    void cairo_matrix_init(c_void* matrix, c_double a, c_double b, c_double c, c_double d, c_double tx, c_double ty);
+    void cairo_matrix_init_identity(c_void* matrix);
+    void cairo_matrix_init_translate(c_void* matrix, c_double tx, c_double ty);
+    void cairo_matrix_init_scale(c_void* matrix, c_double sx, c_double sy);
+    void cairo_matrix_init_rotate(c_void* matrix, c_double radians);
+    void cairo_matrix_translate(c_void* matrix, c_double tx, c_double ty);
+    void cairo_matrix_scale(c_void* matrix, c_double sx, c_double sy);
+    void cairo_matrix_rotate(c_void* matrix, c_double radians);
+    void cairo_matrix_invert(c_void* matrix);
+    void cairo_matrix_multiply(c_void* result, c_void* a, c_void* b);
+    void cairo_matrix_transform_distance(c_void* matrix, c_double* dx, c_double* dy);
+    void cairo_matrix_transform_point(c_void* matrix, c_double* x, c_double* y);
+}
+
+/* ============================================================================
+ * Cairo 渐变
+ * ============================================================================ */
+extern {
+    c_void* cairo_pattern_create_linear(c_double x0, c_double y0, c_double x1, c_double y1);
+    c_void* cairo_pattern_create_radial(c_double cx0, c_double cy0, c_double radius0, c_double cx1, c_double cy1, c_double radius1);
+    void cairo_pattern_add_color_stop_rgb(c_void* pattern, c_double offset, c_double red, c_double green, c_double blue);
+    void cairo_pattern_add_color_stop_rgba(c_void* pattern, c_double offset, c_double red, c_double green, c_double blue, c_double alpha);
+    void cairo_pattern_destroy(c_void* pattern);
+    void cairo_pattern_set_extend(c_void* pattern, c_int extend);
+    c_int cairo_pattern_get_extend(c_void* pattern);
+}
+
+/* ============================================================================
+ * Cairo 文字渲染
+ * ============================================================================ */
+extern {
+    void cairo_select_font_face(c_void* cr, c_char* family, c_int slant, c_int weight);
+    void cairo_set_font_size(c_void* cr, c_double size);
+    void cairo_show_text(c_void* cr, c_char* utf8);
+    void cairo_text_extents(c_void* cr, c_char* utf8, c_void* extents);
+    void cairo_font_extents(c_void* cr, c_void* extents);
+    void cairo_glyph_path(c_void* cr, c_void* glyphs, c_int num_glyphs);
+    void cairo_text_path(c_void* cr, c_char* utf8);
+    void cairo_get_font_face(c_void* cr);
+    void cairo_set_font_face(c_void* cr, c_void* font_face);
+    void cairo_get_font_matrix(c_void* cr, c_void* matrix);
+    void cairo_set_font_matrix(c_void* cr, c_void* matrix);
+    void cairo_get_font_options(c_void* cr);
+    void cairo_set_font_options(c_void* cr, c_void* options);
+}
+
+/* ============================================================================
+ * Cairo 图像表面
+ * ============================================================================ */
+extern {
+    c_void* cairo_image_surface_create(c_int format, c_int width, c_int height);
+    c_void* cairo_image_surface_create_for_data(c_uchar* data, c_int format, c_int width, c_int height, c_int stride);
+    c_void* cairo_image_surface_create_from_png(c_char* filename);
+    c_void* cairo_image_surface_create_from_png_stream(c_void* read_func, c_void* closure);
+    c_uchar* cairo_image_surface_get_data(c_void* surface);
+    c_int cairo_image_surface_get_format(c_void* surface);
+    c_int cairo_image_surface_get_width(c_void* surface);
+    c_int cairo_image_surface_get_height(c_void* surface);
+    c_int cairo_image_surface_get_stride(c_void* surface);
+    void cairo_image_surface_mark_dirty(c_void* surface);
+    void cairo_image_surface_mark_dirty_rectangle(c_void* surface, c_int x, c_int y, c_int width, c_int height);
+}
+
+/* ============================================================================
+ * Cairo 表面通用
+ * ============================================================================ */
+extern {
+    c_void* cairo_surface_create_similar(c_void* other, c_int content, c_int width, c_int height);
+    c_void* cairo_surface_create_similar_image(c_void* other, c_int format, c_int width, c_int height);
+    c_void* cairo_surface_get_target(c_void* cr);
+    void cairo_surface_destroy(c_void* surface);
+    c_void* cairo_surface_reference(c_void* surface);
+    c_int cairo_surface_status(c_void* surface);
+    void cairo_surface_finish(c_void* surface);
+    void cairo_surface_flush(c_void* surface);
+    void cairo_surface_set_device_scale(c_void* surface, c_double x_scale, c_double y_scale);
+    void cairo_surface_get_device_scale(c_void* surface, c_double* x_scale, c_double* y_scale);
+    c_int cairo_surface_write_to_png(c_void* surface, c_char* filename);
+    c_int cairo_surface_write_to_png_stream(c_void* surface, c_void* write_func, c_void* closure);
+    void cairo_surface_set_fallback_resolution(c_void* surface, c_double x_pixels_per_inch, c_double y_pixels_per_inch);
+}
+
+/* ============================================================================
+ * Cairo PDF/PS/SVG 表面
+ * ============================================================================ */
+extern {
+    c_void* cairo_pdf_surface_create(c_char* filename, c_double width_in_points, c_double height_in_points);
+    c_void* cairo_pdf_surface_create_for_stream(c_void* write_func, c_void* closure, c_double width_in_points, c_double height_in_points);
+    c_void* cairo_ps_surface_create(c_char* filename, c_double width_in_points, c_double height_in_points);
+    c_void* cairo_svg_surface_create(c_char* filename, c_double width_in_points, c_double height_in_points);
+    void cairo_svg_surface_set_document_unit(c_void* surface, c_int unit);
+    void cairo_surface_set_font_options(c_void* surface, c_void* options);
+    void cairo_surface_get_font_options(c_void* surface);
+}
+
+/* ============================================================================
+ * Cairo 裁剪/区域
+ * ============================================================================ */
+extern {
+    void cairo_region_create(c_void* region);
+    void cairo_region_create_rectangle(c_void* rectangle);
+    void cairo_region_create_rectangles(c_void* rects, c_int count);
+    void cairo_region_destroy(c_void* region);
+    c_bool cairo_region_is_empty(c_void* region);
+    c_bool cairo_region_contains_point(c_void* region, c_int x, c_int y);
+    c_bool cairo_region_contains_rectangle(c_void* region, c_void* rectangle);
+    c_int cairo_region_num_rectangles(c_void* region);
+    void cairo_region_get_rectangle(c_void* region, c_int nth, c_void* rectangle);
+    c_bool cairo_region_equal(c_void* a, c_void* b);
+    void cairo_region_translate(c_void* region, c_int dx, c_int dy);
+    c_bool cairo_region_intersect(c_void* region, c_void* other);
+    c_bool cairo_region_union(c_void* region, c_void* other);
+    c_bool cairo_region_subtract(c_void* region, c_void* other);
+    c_bool cairo_region_xor(c_void* region, c_void* other);
+}
+
+/* ============================================================================
+ * Cairo 操作符 (混合模式)
+ * ============================================================================ */
+extern {
+    void cairo_set_operator(c_void* cr, c_int op);
+    c_int cairo_get_operator(c_void* cr);
+    void cairo_set_tolerance(c_void* cr, c_double tolerance);
+    c_double cairo_get_tolerance(c_void* cr);
+    void cairo_set_antialias(c_void* cr, c_int antialias);
+    c_int cairo_get_antialias(c_void* cr);
+    void cairo_set_fill_rule(c_void* cr, c_int fill_rule);
+    c_int cairo_get_fill_rule(c_void* cr);
+}
+
+/* ============================================================================
+ * Cairo 组 (Group)
+ * ============================================================================ */
+extern {
+    void cairo_push_group(c_void* cr);
+    void cairo_push_group_with_content(c_void* cr, c_int content);
+    c_void* cairo_pop_group(c_void* cr);
+    void cairo_pop_group_to_source(c_void* cr);
+    c_void* cairo_copy_path(c_void* cr);
+    c_void* cairo_copy_path_flat(c_void* cr);
+    void cairo_path_destroy(c_void* path);
+}
+
+/* ============================================================================
+ * Cairo 常量定义
+ * ============================================================================ */
+
+/* Cairo 格式 */
+public class CairoFormat {
+    public static c_int CAIRO_FORMAT_ARGB32   = 0;
+    public static c_int CAIRO_FORMAT_RGB24    = 1;
+    public static c_int CAIRO_FORMAT_A8       = 2;
+    public static c_int CAIRO_FORMAT_A1       = 3;
+    public static c_int CAIRO_FORMAT_RGB16_565 = 4;
+    public static c_int CAIRO_FORMAT_RGB30    = 5;
+}
+
+/* Cairo 内容 */
+public class CairoContent {
+    public static c_int CAIRO_CONTENT_COLOR       = 0x1000;
+    public static c_int CAIRO_CONTENT_ALPHA       = 0x2000;
+    public static c_int CAIRO_CONTENT_COLOR_ALPHA = 0x3000;
+}
+
+/* Cairo 线帽 */
+public class CairoLineCap {
+    public static c_int CAIRO_LINE_CAP_BUTT   = 0;
+    public static c_int CAIRO_LINE_CAP_ROUND  = 1;
+    public static c_int CAIRO_LINE_CAP_SQUARE = 2;
+}
+
+/* Cairo 线连接 */
+public class CairoLineJoin {
+    public static c_int CAIRO_LINE_JOIN_MITER = 0;
+    public static c_int CAIRO_LINE_JOIN_ROUND = 1;
+    public static c_int CAIRO_LINE_JOIN_BEVEL = 2;
+}
+
+/* Cairo 填充规则 */
+public class CairoFillRule {
+    public static c_int CAIRO_FILL_RULE_WINDING = 0;
+    public static c_int CAIRO_FILL_RULE_EVEN_ODD = 1;
+}
+
+/* Cairo 操作符 */
+public class CairoOperator {
+    public static c_int CAIRO_OPERATOR_CLEAR         = 0;
+    public static c_int CAIRO_OPERATOR_SOURCE         = 1;
+    public static c_int CAIRO_OPERATOR_OVER           = 2;
+    public static c_int CAIRO_OPERATOR_IN             = 3;
+    public static c_int CAIRO_OPERATOR_OUT            = 4;
+    public static c_int CAIRO_OPERATOR_ATOP           = 5;
+    public static c_int CAIRO_OPERATOR_DEST           = 6;
+    public static c_int CAIRO_OPERATOR_DEST_OVER      = 7;
+    public static c_int CAIRO_OPERATOR_DEST_IN        = 8;
+    public static c_int CAIRO_OPERATOR_DEST_OUT       = 9;
+    public static c_int CAIRO_OPERATOR_DEST_ATOP      = 10;
+    public static c_int CAIRO_OPERATOR_XOR            = 11;
+    public static c_int CAIRO_OPERATOR_ADD            = 12;
+    public static c_int CAIRO_OPERATOR_SATURATE       = 13;
+    public static c_int CAIRO_OPERATOR_MULTIPLY       = 14;
+    public static c_int CAIRO_OPERATOR_SCREEN         = 15;
+    public static c_int CAIRO_OPERATOR_OVERLAY        = 16;
+    public static c_int CAIRO_OPERATOR_DARKEN         = 17;
+    public static c_int CAIRO_OPERATOR_LIGHTEN        = 18;
+    public static c_int CAIRO_OPERATOR_COLOR_DODGE    = 19;
+    public static c_int CAIRO_OPERATOR_COLOR_BURN     = 20;
+    public static c_int CAIRO_OPERATOR_HARD_LIGHT     = 21;
+    public static c_int CAIRO_OPERATOR_SOFT_LIGHT     = 22;
+    public static c_int CAIRO_OPERATOR_DIFFERENCE     = 23;
+    public static c_int CAIRO_OPERATOR_EXCLUSION      = 24;
+    public static c_int CAIRO_OPERATOR_HSL_HUE        = 25;
+    public static c_int CAIRO_OPERATOR_HSL_SATURATION = 26;
+    public static c_int CAIRO_OPERATOR_HSL_COLOR      = 27;
+    public static c_int CAIRO_OPERATOR_HSL_LUMINOSITY = 28;
+}
+
+/* Cairo 抗锯齿模式 */
+public class CairoAntialias {
+    public static c_int CAIRO_ANTIALIAS_DEFAULT  = 0;
+    public static c_int CAIRO_ANTIALIAS_NONE     = 1;
+    public static c_int CAIRO_ANTIALIAS_GRAY     = 2;
+    public static c_int CAIRO_ANTIALIAS_SUBPIXEL = 3;
+    public static c_int CAIRO_ANTIALIAS_FAST     = 4;
+    public static c_int CAIRO_ANTIALIAS_GOOD     = 5;
+    public static c_int CAIRO_ANTIALIAS_BEST     = 6;
+}
+
+/* Cairo 字体倾斜 */
+public class CairoFontSlant {
+    public static c_int CAIRO_FONT_SLANT_NORMAL  = 0;
+    public static c_int CAIRO_FONT_SLANT_ITALIC  = 1;
+    public static c_int CAIRO_FONT_SLANT_OBLIQUE = 2;
+}
+
+/* Cairo 字体粗细 */
+public class CairoFontWeight {
+    public static c_int CAIRO_FONT_WEIGHT_NORMAL = 0;
+    public static c_int CAIRO_FONT_WEIGHT_BOLD   = 1;
+}
+
+/* Cairo 扩展模式 */
+public class CairoExtend {
+    public static c_int CAIRO_EXTEND_NONE     = 0;
+    public static c_int CAIRO_EXTEND_REPEAT   = 1;
+    public static c_int CAIRO_EXTEND_REFLECT  = 2;
+    public static c_int CAIRO_EXTEND_PAD      = 3;
+}

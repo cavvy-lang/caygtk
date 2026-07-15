@@ -1,0 +1,369 @@
+/**
+ * GLib.cay - GLib 基础类型和工具函数 FFI 声明
+ *
+ * GLib 是 GTK 的底层 C 库，提供基础数据类型、内存管理、
+ * 字符串工具、文件操作、主循环等功能。
+ *
+ * 版本: 1.0
+ * 依赖: 无
+ *
+ * 使用方式:
+ *   在 Cavvy 源码中直接引用此文件即可使用 GLib 函数。
+ *   所有函数通过 FFI 外部声明直接调用系统 GLib 库。
+ */
+
+/* ============================================================================
+ * GLib 内存分配
+ * ============================================================================ */
+extern {
+    c_void* g_malloc(size_t n_bytes);
+    c_void* g_malloc0(size_t n_bytes);
+    c_void* g_realloc(c_void* mem, size_t n_bytes);
+    void g_free(c_void* mem);
+    c_void* g_try_malloc(size_t n_bytes);
+    c_void* g_try_malloc0(size_t n_bytes);
+    c_void* g_memdup(c_void* mem, c_uint byte_size);
+}
+
+/* ============================================================================
+ * GLib 字符串工具
+ * ============================================================================ */
+extern {
+    c_char* g_strdup(c_char* str);
+    c_char* g_strndup(c_char* str, size_t n);
+    c_char* g_strdup_printf(c_char* format, ...);
+    c_char* g_strdup_vprintf(c_char* format, c_void* args);
+    c_void g_strfreev(c_void* str_array);
+    c_uint g_strv_length(c_void* str_array);
+
+    c_char* g_strconcat(c_char* string1, ...);
+    c_char* g_strjoin(c_char* separator, ...);
+
+    c_int g_strcmp0(c_char* str1, c_char* str2);
+    c_char* g_strstrip(c_char* str);
+    c_char* g_strchug(c_char* str);
+    c_char* g_strchomp(c_char* str);
+    c_char* g_strreverse(c_char* str);
+    c_char* g_strlcat(c_char* dest, c_char* src, size_t dest_size);
+    c_char* g_strlcpy(c_char* dest, c_char* src, size_t dest_size);
+
+    c_char* g_strdelimit(c_char* str, c_char* delimiters, c_char new_delimiter);
+    c_char* g_strerror(c_int errnum);
+
+    c_int g_ascii_strcasecmp(c_char* s1, c_char* s2);
+    c_int g_ascii_strncasecmp(c_char* s1, c_char* s2, size_t n);
+    c_char* g_ascii_strdown(c_char* str, int len);
+    c_char* g_ascii_strup(c_char* str, int len);
+    c_double g_ascii_strtod(c_char* nptr, c_void** endptr);
+    c_int g_ascii_dtostr(c_char* buffer, c_int buf_len, c_double d);
+
+    c_char* g_strcanon(c_char* str, c_char* valid_chars, c_char substitutor);
+    c_bool g_str_has_prefix(c_char* str, c_char* prefix);
+    c_bool g_str_has_suffix(c_char* str, c_char* suffix);
+    c_int g_str_match_string(c_char* search_term, c_char* text, c_int accept_alternates);
+    c_char* g_strtok_r(c_char* str, c_char* delimiters, c_void** saveptr);
+
+    c_char* g_stpcpy(c_char* dest, c_char* src);
+    c_int g_printf_string_upper_bound(c_char* format, c_void* args);
+}
+
+/* ============================================================================
+ * GLib 字符类型检查
+ * ============================================================================ */
+extern {
+    c_bool g_ascii_isalnum(c_char c);
+    c_bool g_ascii_isalpha(c_char c);
+    c_bool g_ascii_iscntrl(c_char c);
+    c_bool g_ascii_isdigit(c_char c);
+    c_bool g_ascii_isgraph(c_char c);
+    c_bool g_ascii_islower(c_char c);
+    c_bool g_ascii_isprint(c_char c);
+    c_bool g_ascii_ispunct(c_char c);
+    c_bool g_ascii_isspace(c_char c);
+    c_bool g_ascii_isupper(c_char c);
+    c_bool g_ascii_isxdigit(c_char c);
+    c_char g_ascii_tolower(c_char c);
+    c_char g_ascii_toupper(c_char c);
+}
+
+/* ============================================================================
+ * GLib Unicode/UTF-8 工具
+ * ============================================================================ */
+extern {
+    c_long g_utf8_strlen(c_char* p, int max);
+    c_char* g_utf8_strreverse(c_char* str, int len);
+    c_char* g_utf8_strncpy(c_char* dest, c_char* src, size_t n);
+    c_char* g_utf8_find_next_char(c_char* str, c_char* end);
+    c_char* g_utf8_find_prev_char(c_char* str, c_char* p);
+    c_int g_utf8_get_char(c_char* p);
+    c_char* g_utf8_offset_to_pointer(c_char* str, c_long offset);
+    c_long g_utf8_pointer_to_offset(c_char* str, c_char* pos);
+    c_char* g_utf8_prev_char(c_char* p);
+    c_char* g_utf8_next_char(c_char* p);
+    c_bool g_utf8_validate(c_char* str, int max_len, c_void** end);
+    c_int g_unichar_to_utf8(c_int ch, c_char* outbuf);
+    c_int g_unichar_isalpha(c_int ch);
+    c_int g_unichar_isdigit(c_int ch);
+    c_int g_unichar_isspace(c_int ch);
+    c_int g_unichar_isupper(c_int ch);
+    c_int g_unichar_islower(c_int ch);
+    c_int g_unichar_toupper(c_int ch);
+    c_int g_unichar_tolower(c_int ch);
+    c_int g_unichar_iswide(c_int ch);
+    c_int g_unichar_iswide_cjk(c_int ch);
+}
+
+/* ============================================================================
+ * GLib 文件操作
+ * ============================================================================ */
+extern {
+    c_char* g_file_read_link(c_char* filename, c_void** error);
+    c_int g_file_get_contents(c_char* filename, c_void** contents, size_t* length, c_void** error);
+    c_bool g_file_set_contents(c_char* filename, c_char* contents, int length, c_void** error);
+    c_bool g_file_test(c_char* filename, c_int test);
+    c_char* g_mkdtemp(c_char* tmpl);
+    c_int g_mkstemp(c_char* tmpl);
+    c_char* g_dir_make_tmp(c_char* tmpl, c_void** error);
+    c_int g_mkdir_with_parents(c_char* pathname, c_int mode);
+
+    c_char* g_build_filename(c_char* first_element, ...);
+    c_char* g_build_path(c_char* separator, c_char* first_element, ...);
+    c_char* g_path_get_basename(c_char* file_name);
+    c_char* g_path_get_dirname(c_char* file_name);
+    c_bool g_path_is_absolute(c_char* file_name);
+    c_char* g_canonicalize_filename(c_char* filename, c_char* relative_to);
+    c_char* g_get_current_dir();
+    c_char* g_get_home_dir();
+    c_char* g_get_user_name();
+    c_char* g_get_real_name();
+    c_char* g_get_user_data_dir();
+    c_char* g_get_user_config_dir();
+    c_char* g_get_user_cache_dir();
+    c_char* g_get_user_runtime_dir();
+    c_char* g_get_system_data_dirs();
+    c_char* g_get_system_config_dirs();
+    c_char* g_get_application_name();
+    c_void g_set_application_name(c_char* application_name);
+}
+
+/* ============================================================================
+ * GLib 主循环 (Main Loop)
+ * ============================================================================ */
+extern {
+    c_void* g_main_loop_new(c_void* context, c_bool is_running);
+    void g_main_loop_run(c_void* loop);
+    void g_main_loop_quit(c_void* loop);
+    void g_main_loop_unref(c_void* loop);
+    c_bool g_main_loop_is_running(c_void* loop);
+    c_void* g_main_loop_get_context(c_void* loop);
+
+    c_void* g_main_context_new();
+    c_void* g_main_context_default();
+    c_bool g_main_context_iteration(c_void* context, c_bool may_block);
+    c_bool g_main_context_pending(c_void* context);
+    void g_main_context_wakeup(c_void* context);
+    c_void* g_main_context_acquire(c_void* context);
+    void g_main_context_release(c_void* context);
+}
+
+/* ============================================================================
+ * GLib 定时器和空闲函数
+ * ============================================================================ */
+extern {
+    c_uint g_timeout_add(c_uint interval, c_void* function, c_void* data);
+    c_uint g_timeout_add_full(c_int priority, c_uint interval, c_void* function, c_void* data, c_void* destroy);
+    c_uint g_timeout_add_seconds(c_uint interval, c_void* function, c_void* data);
+    c_uint g_idle_add(c_void* function, c_void* data);
+    c_uint g_idle_add_full(c_int priority, c_void* function, c_void* data, c_void* destroy);
+    c_bool g_source_remove(c_uint tag);
+    c_void g_source_remove_by_user_data(c_void* user_data);
+}
+
+/* ============================================================================
+ * GLib 单链表
+ * ============================================================================ */
+extern {
+    c_void* g_slist_alloc();
+    c_void* g_slist_append(c_void* list, c_void* data);
+    c_void* g_slist_prepend(c_void* list, c_void* data);
+    c_void* g_slist_insert(c_void* list, c_void* data, c_int position);
+    c_void* g_slist_remove(c_void* list, c_void* data);
+    c_void* g_slist_remove_link(c_void* list, c_void* link);
+    c_void* g_slist_delete_link(c_void* list, c_void* link);
+    c_void* g_slist_find(c_void* list, c_void* data);
+    c_void* g_slist_nth(c_void* list, c_uint n);
+    c_void* g_slist_nth_data(c_void* list, c_uint n);
+    c_uint g_slist_length(c_void* list);
+    c_void* g_slist_last(c_void* list);
+    c_void* g_slist_next(c_void* list);
+    c_void* g_slist_reverse(c_void* list);
+    c_void* g_slist_copy(c_void* list);
+    c_void* g_slist_sort(c_void* list, c_void* compare_func);
+    void g_slist_free(c_void* list);
+    void g_slist_free_full(c_void* list, c_void* free_func);
+}
+
+/* ============================================================================
+ * GLib 双链表
+ * ============================================================================ */
+extern {
+    c_void* g_list_alloc();
+    c_void* g_list_append(c_void* list, c_void* data);
+    c_void* g_list_prepend(c_void* list, c_void* data);
+    c_void* g_list_insert(c_void* list, c_void* data, c_int position);
+    c_void* g_list_insert_before(c_void* list, c_void* sibling, c_void* data);
+    c_void* g_list_remove(c_void* list, c_void* data);
+    c_void* g_list_remove_link(c_void* list, c_void* link);
+    c_void* g_list_delete_link(c_void* list, c_void* link);
+    c_void* g_list_find(c_void* list, c_void* data);
+    c_void* g_list_nth(c_void* list, c_uint n);
+    c_void* g_list_nth_data(c_void* list, c_uint n);
+    c_void* g_list_last(c_void* list);
+    c_void* g_list_first(c_void* list);
+    c_void* g_list_next(c_void* list);
+    c_void* g_list_previous(c_void* list);
+    c_uint g_list_length(c_void* list);
+    c_void* g_list_reverse(c_void* list);
+    c_void* g_list_copy(c_void* list);
+    c_void* g_list_copy_deep(c_void* list, c_void* copy_func, c_void* user_data);
+    c_void* g_list_sort(c_void* list, c_void* compare_func);
+    c_void* g_list_concat(c_void* list1, c_void* list2);
+    void g_list_free(c_void* list);
+    void g_list_free_full(c_void* list, c_void* free_func);
+    c_void* g_list_find_custom(c_void* list, c_void* data, c_void* compare_func);
+}
+
+/* ============================================================================
+ * GLib 哈希表
+ * ============================================================================ */
+extern {
+    c_void* g_hash_table_new(c_void* hash_func, c_void* key_equal_func);
+    c_void* g_hash_table_new_full(c_void* hash_func, c_void* key_equal_func, c_void* key_destroy_func, c_void* value_destroy_func);
+    void g_hash_table_insert(c_void* hash_table, c_void* key, c_void* value);
+    void g_hash_table_replace(c_void* hash_table, c_void* key, c_void* value);
+    c_void* g_hash_table_lookup(c_void* hash_table, c_void* key);
+    c_bool g_hash_table_contains(c_void* hash_table, c_void* key);
+    c_bool g_hash_table_remove(c_void* hash_table, c_void* key);
+    void g_hash_table_remove_all(c_void* hash_table);
+    c_uint g_hash_table_size(c_void* hash_table);
+    void g_hash_table_destroy(c_void* hash_table);
+    void g_hash_table_foreach(c_void* hash_table, c_void* func, c_void* user_data);
+    c_void* g_hash_table_get_keys(c_void* hash_table);
+    c_void* g_hash_table_get_values(c_void* hash_table);
+}
+
+/* ============================================================================
+ * GLib 数组
+ * ============================================================================ */
+extern {
+    c_void* g_array_new(c_bool zero_terminated, c_bool clear_, c_uint element_size);
+    c_void* g_array_sized_new(c_bool zero_terminated, c_bool clear_, c_uint element_size, c_uint reserved_size);
+    c_void* g_array_append_vals(c_void* array, c_void* data, c_uint n_vals);
+    c_void* g_array_prepend_vals(c_void* array, c_void* data, c_uint n_vals);
+    c_void* g_array_insert_vals(c_void* array, c_uint index, c_void* data, c_uint n_vals);
+    c_void* g_array_remove_index(c_void* array, c_uint index);
+    c_void* g_array_remove_index_fast(c_void* array, c_uint index);
+    c_void* g_array_remove_range(c_void* array, c_uint index, c_uint length);
+    c_void* g_array_set_size(c_void* array, c_uint length);
+    c_uint g_array_get_element_size(c_void* array);
+    void g_array_free(c_void* array, c_bool free_segment);
+}
+
+/* ============================================================================
+ * GLib 环境变量/进程
+ * ============================================================================ */
+extern {
+    c_char* g_getenv(c_char* variable);
+    c_bool g_setenv(c_char* variable, c_char* value, c_bool overwrite);
+    void g_unsetenv(c_char* variable);
+    c_bool g_spawn_command_line_sync(c_char* command_line, c_void** standard_output, c_void** standard_error, c_int* exit_status, c_void** error);
+    c_bool g_spawn_command_line_async(c_char* command_line, c_void** error);
+    c_bool g_find_program_in_path(c_char* program);
+}
+
+/* ============================================================================
+ * GLib 日志/断言/调试
+ * ============================================================================ */
+extern {
+    void g_print(c_char* format, ...);
+    void g_printerr(c_char* format, ...);
+    void g_set_print_handler(c_void* func);
+    void g_set_printerr_handler(c_void* func);
+    void g_assert(c_bool expression);
+    void g_assert_not_reached();
+    void g_return_if_fail_warning(c_char* log_domain, c_char* pretty_function, c_char* expression);
+}
+
+/* ============================================================================
+ * GLib 标记解析
+ * ============================================================================ */
+extern {
+    c_char* g_markup_escape_text(c_char* text, int length);
+    c_char* g_markup_printf_escaped(c_char* format, ...);
+    c_bool g_markup_parse_context_end_parse(c_void* context, c_void** error);
+}
+
+/* ============================================================================
+ * GLib 随机数
+ * ============================================================================ */
+extern {
+    c_void* g_rand_new_with_seed(c_uint seed);
+    c_void* g_rand_new();
+    void g_rand_free(c_void* rand);
+    c_uint g_rand_int(c_void* rand);
+    c_int g_rand_int_range(c_void* rand, c_int begin, c_int end);
+    c_double g_rand_double(c_void* rand);
+    c_double g_rand_double_range(c_void* rand, c_double begin, c_double end);
+}
+
+/* ============================================================================
+ * GLib Base64 编码
+ * ============================================================================ */
+extern {
+    c_char* g_base64_encode(c_uchar* data, size_t len);
+    c_void* g_base64_decode(c_char* text, size_t* out_len);
+    size_t g_base64_encode_step(c_uchar* in, size_t len, c_bool break_lines, c_char* out, c_int* state, c_uint* save);
+    size_t g_base64_encode_close(c_bool break_lines, c_char* out, c_int* state, c_uint* save);
+    size_t g_base64_decode_step(c_char* in, size_t len, c_uchar* out, c_int* state, c_uint* save);
+}
+
+/* ============================================================================
+ * GLib 日期/时间
+ * ============================================================================ */
+extern {
+    c_void* g_date_new();
+    c_void* g_date_new_dmy(c_uint day, c_uint month, c_uint year);
+    c_void* g_date_new_julian(c_uint julian_day);
+    void g_date_free(c_void* date);
+    c_uint g_date_get_day_of_month(c_void* date);
+    c_uint g_date_get_month(c_void* date);
+    c_uint g_date_get_year(c_void* date);
+    c_uint g_date_get_day_of_year(c_void* date);
+    c_uint g_date_get_monday_week_of_year(c_void* date);
+    c_uint g_date_get_sunday_week_of_year(c_void* date);
+    c_uint g_date_get_weekday(c_void* date);
+    c_int g_date_compare(c_void* lhs, c_void* rhs);
+    void g_date_add_days(c_void* date, c_uint n_days);
+    void g_date_subtract_days(c_void* date, c_uint n_days);
+    void g_date_add_months(c_void* date, c_uint n_months);
+    void g_date_subtract_months(c_void* date, c_uint n_months);
+    void g_date_add_years(c_void* date, c_uint n_years);
+    void g_date_subtract_years(c_void* date, c_uint n_years);
+    c_bool g_date_valid(c_void* date);
+}
+
+/* ============================================================================
+ * GLib Shell/实用工具
+ * ============================================================================ */
+extern {
+    c_bool g_shell_parse_argv(c_char* command_line, c_int* argcp, c_void*** argvp, c_void** error);
+    c_char* g_shell_quote(c_char* unquoted_string);
+    c_char* g_shell_unquote(c_char* quoted_string, c_void** error);
+    c_int g_access(c_char* filename, c_int mode);
+    c_int g_chdir(c_char* path);
+    c_int g_unlink(c_char* filename);
+    c_int g_rmdir(c_char* filename);
+    c_int g_rename(c_char* oldfilename, c_char* newfilename);
+    c_bool g_once_init_enter(c_void** value_location);
+    void g_once_init_leave(c_void** value_location, size_t result);
+}

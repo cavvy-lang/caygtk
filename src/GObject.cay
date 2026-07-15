@@ -1,0 +1,245 @@
+/**
+ * GObject.cay - GObject 类型系统 FFI 声明
+ *
+ * GObject 是 GLib 的对象系统，提供信号、属性、
+ * 类型注册等核心机制。GTK 的所有控件都继承自 GObject。
+ *
+ * 版本: 1.0
+ * 依赖: GLib.cay
+ *
+ * 使用方式:
+ *   在主程序中使用 FFI 调用这些函数来操作 GObject。
+ *   所有 GObject 指针类型使用 c_void* 表示。
+ */
+
+/* GObject 信号回调类型: fn(instance, user_data) -> void */
+alias SignalHandler = fn(c_void*, c_void*) -> void;
+
+/* ============================================================================
+ * GObject 基础 (创建/引用/销毁)
+ * ============================================================================ */
+extern {
+    c_void* g_object_new(c_void* object_type, c_char* first_property_name, ...);
+    c_void* g_object_new_with_properties(c_void* object_type, c_uint n_properties, c_char* names[], c_void* values[]);
+    c_void* g_object_ref(c_void* object);
+    void g_object_unref(c_void* object);
+    c_void* g_object_ref_sink(c_void* object);
+    c_bool g_object_is_floating(c_void* object);
+    void g_object_force_floating(c_void* object);
+    void g_object_add_weak_pointer(c_void* object, c_void** weak_pointer_location);
+    void g_object_remove_weak_pointer(c_void* object, c_void** weak_pointer_location);
+    void g_object_weak_ref(c_void* object, c_void* notify, c_void* data);
+    void g_object_weak_unref(c_void* object, c_void* notify, c_void* data);
+}
+
+/* ============================================================================
+ * GObject 属性
+ * ============================================================================ */
+extern {
+    void g_object_set(c_void* object, c_char* first_property_name, ...);
+    void g_object_get(c_void* object, c_char* first_property_name, ...);
+    void g_object_set_property(c_void* object, c_char* property_name, c_void* value);
+    void g_object_get_property(c_void* object, c_char* property_name, c_void* value);
+    c_void* g_object_class_find_property(c_void* oclass, c_char* property_name);
+    c_void* g_object_class_install_property(c_void* oclass, c_uint property_id, c_void* pspec);
+    c_void* g_object_get_class(c_void* object);
+    c_char* g_object_get_type_name(c_void* object);
+}
+
+/* ============================================================================
+ * GObject 数据关联
+ * ============================================================================ */
+extern {
+    void g_object_set_data(c_void* object, c_char* key, c_void* data);
+    c_void* g_object_get_data(c_void* object, c_char* key);
+    void g_object_set_data_full(c_void* object, c_char* key, c_void* data, c_void* destroy);
+    c_void* g_object_steal_data(c_void* object, c_char* key);
+    void g_object_set_qdata(c_void* object, c_void* quark, c_void* data);
+    c_void* g_object_get_qdata(c_void* object, c_void* quark);
+}
+
+/* ============================================================================
+ * GObject 信号系统 (连接/发射/断开)
+ * ============================================================================ */
+extern {
+    c_ulong g_signal_connect_data(c_void* instance, c_char* detailed_signal, SignalHandler c_handler, c_void* data, c_void* destroy_data, c_int connect_flags);
+    c_ulong g_signal_connect_swapped(c_void* instance, c_char* detailed_signal, c_void* c_handler, c_void* data);
+    c_ulong g_signal_connect_object(c_void* instance, c_char* detailed_signal, c_void* c_handler, c_void* gobject, c_int connect_flags);
+    void g_signal_handler_disconnect(c_void* instance, c_ulong handler_id);
+    c_ulong g_signal_handler_find(c_void* instance, c_void* mask, c_void* signal_id, c_void* quark, c_void* func, c_void* data);
+    c_void g_signal_handlers_destroy(c_void* instance);
+    c_void g_signal_handlers_block_matched(c_void* instance, c_void* mask, c_uint signal_id, c_void* quark, c_void* func, c_void* data);
+    c_void g_signal_handlers_unblock_matched(c_void* instance, c_void* mask, c_uint signal_id, c_void* quark, c_void* func, c_void* data);
+    void g_signal_stop_emission_by_name(c_void* instance, c_char* detailed_signal);
+    c_bool g_signal_has_handler_pending(c_void* instance, c_uint signal_id, c_void* detail, c_bool may_be_blocked);
+}
+
+/* ============================================================================
+ * GObject 信号发射
+ * ============================================================================ */
+extern {
+    void g_signal_emit(c_void* instance, c_uint signal_id, c_void* detail, ...);
+    void g_signal_emit_by_name(c_void* instance, c_char* detailed_signal, ...);
+    c_uint g_signal_lookup(c_char* name, c_void* itype);
+    c_char* g_signal_name(c_uint signal_id);
+    c_void* g_signal_list_ids(c_void* itype, c_uint* n_ids);
+    c_void* g_signal_new(c_char* signal_name, c_void* itype, c_int signal_flags, c_uint class_offset, c_void* accumulator, c_void* accu_data, c_void* c_marshaller, c_void* return_type, c_uint n_params, ...);
+}
+
+/* ============================================================================
+ * GObject 通知 (信号闭包数据自动管理)
+ * ============================================================================ */
+extern {
+    c_void* g_closure_new_simple(c_uint sizeof_closure, c_void* data);
+    c_void* g_closure_ref(c_void* closure);
+    void g_closure_unref(c_void* closure);
+    void g_closure_add_finalize_notifier(c_void* closure, c_void* notify_data, c_void* notify_func);
+    void g_closure_remove_finalize_notifier(c_void* closure, c_void* notify_data, c_void* notify_func);
+    void g_closure_add_invalidate_notifier(c_void* closure, c_void* notify_data, c_void* notify_func);
+    void g_closure_remove_invalidate_notifier(c_void* closure, c_void* notify_data, c_void* notify_func);
+    void g_closure_invalidate(c_void* closure);
+}
+
+/* ============================================================================
+ * GObject 类型系统
+ * ============================================================================ */
+extern {
+    c_void* g_type_class_ref(c_void* type);
+    void g_type_class_unref(c_void* klass);
+    c_void* g_type_class_peek(c_void* type);
+    c_void* g_type_class_peek_parent(c_void* klass);
+    c_void* g_type_from_name(c_char* name);
+    c_char* g_type_name(c_void* type);
+    c_void* g_type_parent(c_void* type);
+    c_bool g_type_is_a(c_void* type, c_void* is_a_type);
+    c_uint g_type_depth(c_void* type);
+    c_void* g_type_children(c_void* type, c_uint* n_children);
+    c_void* g_type_interfaces(c_void* type, c_uint* n_interfaces);
+    c_void* g_type_class_add_private(c_void* klass, size_t private_size);
+    c_void* g_type_instance_get_private(c_void* instance, c_void* private_type);
+    c_bool g_type_ensure(c_void* type);
+}
+
+/* ============================================================================
+ * GValue 类型 (通用值容器)
+ * ============================================================================ */
+extern {
+    c_void* g_value_init(c_void* value, c_void* g_type);
+    void g_value_copy(c_void* src_value, c_void* dest_value);
+    c_void* g_value_reset(c_void* value);
+    void g_value_unset(c_void* value);
+    c_bool g_value_fits_pointer(c_void* value);
+    c_void* g_value_peek_pointer(c_void* value);
+
+    /* GValue setters */
+    void g_value_set_int(c_void* value, c_int v_int);
+    void g_value_set_uint(c_void* value, c_uint v_uint);
+    void g_value_set_long(c_void* value, c_long v_long);
+    void g_value_set_ulong(c_void* value, c_ulong v_ulong);
+    void g_value_set_int64(c_void* value, c_long v_int64);
+    void g_value_set_uint64(c_void* value, c_ulong v_uint64);
+    void g_value_set_float(c_void* value, c_float v_float);
+    void g_value_set_double(c_void* value, c_double v_double);
+    void g_value_set_boolean(c_void* value, c_bool v_boolean);
+    void g_value_set_string(c_void* value, c_char* v_string);
+    void g_value_set_pointer(c_void* value, c_void* v_pointer);
+    void g_value_set_object(c_void* value, c_void* v_object);
+    void g_value_set_boxed(c_void* value, c_void* v_boxed);
+    void g_value_set_enum(c_void* value, c_int v_enum);
+    void g_value_set_flags(c_void* value, c_uint v_flags);
+
+    /* GValue getters */
+    c_int g_value_get_int(c_void* value);
+    c_uint g_value_get_uint(c_void* value);
+    c_long g_value_get_long(c_void* value);
+    c_ulong g_value_get_ulong(c_void* value);
+    c_long g_value_get_int64(c_void* value);
+    c_ulong g_value_get_uint64(c_void* value);
+    c_float g_value_get_float(c_void* value);
+    c_double g_value_get_double(c_void* value);
+    c_bool g_value_get_boolean(c_void* value);
+    c_char* g_value_get_string(c_void* value);
+    c_void* g_value_get_pointer(c_void* value);
+    c_void* g_value_get_object(c_void* value);
+    c_void* g_value_get_boxed(c_void* value);
+    c_int g_value_get_enum(c_void* value);
+    c_uint g_value_get_flags(c_void* value);
+
+    /* GValue type check */
+    c_bool g_type_check_value_holds(c_void* value, c_void* type);
+}
+
+/* ============================================================================
+ * GParamSpec (属性描述符)
+ * ============================================================================ */
+extern {
+    c_void* g_param_spec_int(c_char* name, c_char* nick, c_char* blurb, c_int minimum, c_int maximum, c_int default_value, c_void* flags);
+    c_void* g_param_spec_uint(c_char* name, c_char* nick, c_char* blurb, c_uint minimum, c_uint maximum, c_uint default_value, c_void* flags);
+    c_void* g_param_spec_long(c_char* name, c_char* nick, c_char* blurb, c_long minimum, c_long maximum, c_long default_value, c_void* flags);
+    c_void* g_param_spec_ulong(c_char* name, c_char* nick, c_char* blurb, c_ulong minimum, c_ulong maximum, c_ulong default_value, c_void* flags);
+    c_void* g_param_spec_float(c_char* name, c_char* nick, c_char* blurb, c_float minimum, c_float maximum, c_float default_value, c_void* flags);
+    c_void* g_param_spec_double(c_char* name, c_char* nick, c_char* blurb, c_double minimum, c_double maximum, c_double default_value, c_void* flags);
+    c_void* g_param_spec_boolean(c_char* name, c_char* nick, c_char* blurb, c_bool default_value, c_void* flags);
+    c_void* g_param_spec_string(c_char* name, c_char* nick, c_char* blurb, c_char* default_value, c_void* flags);
+    c_void* g_param_spec_object(c_char* name, c_char* nick, c_char* blurb, c_void* object_type, c_void* flags);
+    c_void* g_param_spec_pointer(c_char* name, c_char* nick, c_char* blurb, c_void* flags);
+    c_void* g_param_spec_enum(c_char* name, c_char* nick, c_char* blurb, c_void* enum_type, c_int default_value, c_void* flags);
+    c_void* g_param_spec_flags(c_char* name, c_char* nick, c_char* blurb, c_void* flags_type, c_uint default_value, c_void* flags);
+    c_void* g_param_spec_boxed(c_char* name, c_char* nick, c_char* blurb, c_void* boxed_type, c_void* flags);
+    void g_param_spec_ref(c_void* pspec);
+    void g_param_spec_unref(c_void* pspec);
+    void g_param_spec_sink(c_void* pspec);
+    c_char* g_param_spec_get_name(c_void* pspec);
+    c_char* g_param_spec_get_nick(c_void* pspec);
+    c_char* g_param_spec_get_blurb(c_void* pspec);
+    c_void* g_param_spec_get_default_value(c_void* pspec);
+}
+
+/* ============================================================================
+ * GObject 信号标志/连接标志常量
+ * ============================================================================ */
+
+/* GSignalFlags */
+public class GSignalFlags {
+    public static c_int G_SIGNAL_RUN_FIRST    = 1;
+    public static c_int G_SIGNAL_RUN_LAST     = 2;
+    public static c_int G_SIGNAL_RUN_CLEANUP  = 4;
+    public static c_int G_SIGNAL_NO_RECURSE   = 8;
+    public static c_int G_SIGNAL_DETAILED    = 16;
+    public static c_int G_SIGNAL_ACTION      = 32;
+    public static c_int G_SIGNAL_NO_HOOKS    = 64;
+    public static c_int G_SIGNAL_MUST_COLLECT = 128;
+    public static c_int G_SIGNAL_DEPRECATED  = 256;
+}
+
+/* GConnectFlags */
+public class GConnectFlags {
+    public static c_int G_CONNECT_AFTER    = 1;
+    public static c_int G_CONNECT_SWAPPED  = 2;
+}
+
+/* GObject 基本类型 ID */
+public class GTypes {
+    public static c_int G_TYPE_INVALID     = 0;
+    public static c_int G_TYPE_NONE        = 4 << 2;
+    public static c_int G_TYPE_INTERFACE   = 5 << 2;
+    public static c_int G_TYPE_CHAR        = 6 << 2;
+    public static c_int G_TYPE_UCHAR       = 7 << 2;
+    public static c_int G_TYPE_BOOLEAN     = 8 << 2;
+    public static c_int G_TYPE_INT         = 9 << 2;
+    public static c_int G_TYPE_UINT        = 10 << 2;
+    public static c_int G_TYPE_LONG        = 11 << 2;
+    public static c_int G_TYPE_ULONG       = 12 << 2;
+    public static c_int G_TYPE_INT64       = 13 << 2;
+    public static c_int G_TYPE_UINT64      = 14 << 2;
+    public static c_int G_TYPE_ENUM        = 15 << 2;
+    public static c_int G_TYPE_FLAGS       = 16 << 2;
+    public static c_int G_TYPE_FLOAT       = 17 << 2;
+    public static c_int G_TYPE_DOUBLE      = 18 << 2;
+    public static c_int G_TYPE_STRING      = 19 << 2;
+    public static c_int G_TYPE_POINTER     = 20 << 2;
+    public static c_int G_TYPE_BOXED       = 21 << 2;
+    public static c_int G_TYPE_PARAM       = 22 << 2;
+    public static c_int G_TYPE_OBJECT      = 23 << 2;
+    public static c_int G_TYPE_VARIANT     = 24 << 2;
+}
